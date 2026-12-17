@@ -389,3 +389,64 @@ html[lang="ar"] .copybtn{font-size:.9rem;letter-spacing:0;text-transform:none;wo
   .sec__head h2{transform:none;opacity:1}
   .hero__photo img{transition:none}
 }
+
+/* ---------- browsing: rhythm, chapters, interaction ---------- */
+.sec{background:var(--paper)}
+.sec--alt{background:var(--paper-2)}
+
+/* the tagline becomes a full-width chapter break */
+.band{background:var(--ink);color:var(--paper);padding-block:clamp(3rem,9vw,6.5rem)}
+.band__quote{font-family:var(--f-display);font-style:italic;font-size:clamp(1.8rem,5vw,3.8rem);line-height:1.14;max-width:22ch;margin-inline:auto;color:var(--paper)}
+html[lang="ar"] .band__quote{font-style:normal;font-weight:700;line-height:1.5}
+.band__quote::after{content:"";display:block;width:3.5rem;height:2px;background:var(--accent);margin:clamp(1.2rem,3vw,2rem) auto 0}
+
+/* what I do: editorial rows instead of centred paragraphs */
+.what{text-align:start}
+.what article{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(.85rem,2vw,1.5rem);text-align:start;align-items:start}
+.what .n{grid-row:1 / span 2;font-family:var(--f-display);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1;color:var(--accent);letter-spacing:0;padding-block-start:.1em}
+html[lang="ar"] .what .n{font-family:var(--f-text);font-weight:600;font-size:clamp(1rem,1.6vw,1.2rem);padding-block-start:.55em}
+.what h3{margin-block:.1rem .5rem}
+.what p{margin-inline:0;max-width:46ch}
+@media (max-width:620px){.what{grid-template-columns:1fr}}
+
+/* work: each role opens on tap */
+.job{padding-block:0}
+.job__btn{width:100%;display:grid;grid-template-columns:1fr auto;align-items:start;gap:.6rem 1.1rem;background:none;border:0;cursor:pointer;
+  font-family:inherit;color:inherit;text-align:center;padding-block:clamp(1.3rem,2.8vw,1.9rem)}
+.job__head{display:grid;gap:.35rem}
+.job__role{font-family:var(--f-display);font-weight:400;font-size:clamp(1.35rem,2.4vw,2.1rem);line-height:1.15;transition:color .3s}
+html[lang="ar"] .job__role{font-weight:700;line-height:1.4}
+.job__org{font-size:.95rem;letter-spacing:.04em;color:rgba(20,18,16,.78)}
+.job__when{font-size:.82rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--accent)}
+html[lang="ar"] .job__when{font-size:.9rem;letter-spacing:0}
+.job__sign{position:relative;width:1.6rem;height:1.6rem;justify-self:end;margin-block-start:.5rem}
+.job__sign::before,.job__sign::after{content:"";position:absolute;inset-block-start:50%;inset-inline-start:50%;background:var(--accent);transition:transform .4s cubic-bezier(.22,.68,.2,1)}
+.job__sign::before{width:1rem;height:1px;transform:translate(-50%,-50%)}
+.job__sign::after{width:1px;height:1rem;transform:translate(-50%,-50%)}
+.job__btn[aria-expanded="true"] .job__sign::after{transform:translate(-50%,-50%) rotate(90deg)}
+.job__btn:hover .job__role,.job__btn[aria-expanded="true"] .job__role{color:var(--accent)}
+.job__hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.job__body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.22,.68,.2,1)}
+.job.is-open .job__body{grid-template-rows:1fr}
+.job__inner{overflow:hidden}
+.job__inner ul{padding-block:0 clamp(1.6rem,3vw,2.2rem)}
+.job:hover{transform:none;box-shadow:none}
+.job__btn:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* a little more air and presence on phones */
+@media (max-width:620px){
+  .sec__num{font-size:.74rem}
+  .sec__head h2{font-size:clamp(1.9rem,7.5vw,2.6rem)}
+  .what article{padding-block:clamp(1.7rem,5vw,2.2rem)}
+  .band{padding-block:clamp(3.4rem,14vw,5rem)}
+}
+
+/* social rows: name + what the account is */
+.soc a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.15rem .8rem;padding-block:1rem}
+.soc__name{font-size:1.05rem;letter-spacing:.02em}
+.soc__note{grid-column:1;font-size:.82rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--meta)}
+.soc__arrow{grid-row:1 / span 2;grid-column:2;color:var(--accent);align-self:center}
+html[lang="ar"] .soc__note{letter-spacing:0;text-transform:none;font-size:.9rem}
+.soc a:hover .soc__name,.soc a:hover .soc__note{color:var(--accent)}
+/* section heading without a number */
+.sec__head h2{margin-block-start:0}

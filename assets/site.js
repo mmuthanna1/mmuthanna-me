@@ -49,6 +49,28 @@
 
 
 
+
+  /* ---- work accordion ---- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.job__btn');
+    if (!btn) return;
+    var job = btn.closest('.job');
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    job.classList.toggle('is-open', !open);
+    var hint = btn.querySelector('.job__hint');
+    if (hint) {
+      var more = hint.getAttribute('data-more') || hint.textContent;
+      var less = hint.getAttribute('data-less') || hint.textContent;
+      hint.textContent = open ? more : less;
+    }
+  });
+
+  /* ---- the language menu closes when the page moves ---- */
+  window.addEventListener('scroll', function () {
+    if (pickMenu && !pickMenu.hidden) setMenu(false);
+  }, { passive: true });
+
   /* ---- copy the email ---- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-copy]');
