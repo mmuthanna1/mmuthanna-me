@@ -48,6 +48,55 @@
   progress();
 
 
+
+  /* ---- copy the email ---- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-copy]');
+    if (!b) return;
+    var value = b.getAttribute('data-copy');
+    var done = b.getAttribute('data-copied') || 'Copied';
+    var original = b.textContent;
+    var finish = function () {
+      b.textContent = done;
+      b.classList.add('is-done');
+      setTimeout(function () { b.textContent = original; b.classList.remove('is-done'); }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(value).then(finish, finish);
+    } else {
+      var t = document.createElement('textarea');
+      t.value = value; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(t);
+      finish();
+    }
+  });
+
+  /* ---- the tool strip answers the scroll direction ---- */
+  var track = document.querySelector('.strip__track');
+  var lastY = window.scrollY;
+  window.addEventListener('scroll', function () {
+    if (!track) return;
+    var y = window.scrollY;
+    if (Math.abs(y - lastY) > 12) {
+      track.classList.toggle('rev', y < lastY);
+      lastY = y;
+    }
+  }, { passive: true });
+
+  /* ---- the photo tilts a little under the pointer ---- */
+  var portrait = document.querySelector('.hero__photo img');
+  var heroBox = document.querySelector('.hero');
+  if (portrait && heroBox && !reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    heroBox.addEventListener('pointermove', function (e) {
+      var r = portrait.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      portrait.style.transform = 'perspective(600px) rotateX(' + (-dy * 6).toFixed(2) + 'deg) rotateY(' + (dx * 6).toFixed(2) + 'deg)';
+    });
+    heroBox.addEventListener('pointerleave', function () { portrait.style.transform = ''; });
+  }
+
   /* ---- scroll spy ---- */
   var navLinks = [].slice.call(document.querySelectorAll('.nav a'));
   var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);

@@ -367,3 +367,25 @@ html[lang="ar"] .cta,html[lang="ar"] .qlink{letter-spacing:0;word-spacing:.05em}
 
 /* anchors clear the sticky header */
 section[id]{scroll-margin-block-start:clamp(4.5rem,7vw,6.2rem)}
+
+/* ---------- mobile: the language menu must open inside the screen ---------- */
+@media (max-width:620px){
+  .hd__in{position:relative}
+  .langpick{position:static}
+  .langpick__menu{inset-inline:0;inset-block-start:calc(100% + .5rem);min-width:0;width:auto;transform:none}
+}
+
+/* ---------- section titles rise, copy control, photo tilt ---------- */
+.sec__head h2{transform:translateY(16px);opacity:0;transition:opacity .7s ease,transform .95s cubic-bezier(.22,.68,.2,1)}
+.sec__head.in h2{transform:none;opacity:1}
+.copyrow{margin-block-start:1rem}
+.copybtn{font-family:inherit;font-size:.8rem;letter-spacing:var(--track);text-transform:uppercase;background:none;border:0;
+  border-block-end:1px solid var(--rule);color:var(--meta);padding:.28rem 0;cursor:pointer;transition:color .25s,border-color .25s}
+.copybtn:hover,.copybtn.is-done{color:var(--accent);border-color:var(--accent)}
+html[lang="ar"] .copybtn{font-size:.9rem;letter-spacing:0;text-transform:none;word-spacing:.05em}
+.hero__photo img{transition:transform .5s cubic-bezier(.22,.68,.2,1)}
+.strip__track.rev{animation-direction:reverse}
+@media (prefers-reduced-motion:reduce){
+  .sec__head h2{transform:none;opacity:1}
+  .hero__photo img{transition:none}
+}
