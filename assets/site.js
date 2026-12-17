@@ -5,8 +5,8 @@
     if (!dlg) return;
     lastFocus = document.activeElement;
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
-    var btn = dlg.querySelector('button');
-    if (btn) btn.focus();
+    if (dlg.setAttribute) dlg.setAttribute('tabindex', '-1');
+    dlg.focus({ preventScroll: true });
   }
   function close(dlg) {
     if (!dlg) return;

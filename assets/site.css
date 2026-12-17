@@ -462,7 +462,7 @@ html[lang="ar"] .job__hint{font-size:.86rem;letter-spacing:0;text-transform:none
 /* comfortable tap targets */
 .nav a{padding-block:.55rem}
 .langpick__btn{min-height:2.6rem}
-.copybtn,.qlink,.cta,.qr__close{min-height:2.75rem;display:inline-flex;align-items:center}
+.copybtn,.qlink,.cta,.qr__close{min-height:0;display:inline-block;padding-block:.7rem}
 .job__btn{min-height:3.4rem}
 
 .job__btn{display:block;text-align:center}
@@ -542,3 +542,43 @@ html[dir="rtl"] .strip::after{background:linear-gradient(to right,var(--paper-2)
 /* calm focus rings instead of a black box on the close control */
 .qr__close:focus,.qr__close:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
 .langpick__menu a:focus-visible,.soc a:focus-visible,.nav a:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+
+/* ---------- selected work: slots that wait for real material ---------- */
+.sec--work{background:var(--paper)}
+.work{display:grid;gap:clamp(2.4rem,6vw,4.5rem);margin-block-start:clamp(2rem,4vw,3rem)}
+.workitem{display:grid;gap:clamp(1.2rem,3vw,2.4rem);align-items:center;text-align:start}
+@media (min-width:900px){
+  .workitem{grid-template-columns:1.15fr .85fr}
+  .workitem--flip .workitem__media{order:2}
+  .workitem--flip .workitem__body{order:1}
+}
+.workitem__media{margin:0;background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;overflow:hidden;aspect-ratio:16/10}
+.workitem__media img{width:100%;height:100%;object-fit:cover;display:block}
+.workitem__meta{font-size:.82rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--accent)}
+html:is([lang="ar"],[lang="fa"]) .workitem__meta{letter-spacing:0;text-transform:none}
+.workitem h3{font-family:var(--f-display);font-weight:400;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.15;margin-block:.5rem 0}
+html:is([lang="ar"],[lang="fa"]) .workitem h3{font-weight:700;line-height:1.4}
+.workitem p{font-size:1.05rem;line-height:1.7;color:rgba(20,18,16,.82);margin-block-start:.7rem;max-width:46ch}
+.workitem__stats{display:flex;flex-wrap:wrap;gap:clamp(1.2rem,3vw,2.4rem);margin-block-start:1.3rem;padding-block-start:1.1rem;border-block-start:1px solid var(--rule)}
+.workitem__stats dt{font-size:.78rem;letter-spacing:var(--track);text-transform:uppercase;color:var(--meta)}
+.workitem__stats dd{font-family:var(--f-display);font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.1;margin-block-start:.3rem}
+.workitem__link{display:inline-block;margin-block-start:1.3rem;font-size:.86rem;letter-spacing:var(--track);text-transform:uppercase;
+  color:var(--ink);border-block-end:1px solid var(--accent);padding-block-end:.2rem}
+.workitem__link:hover{color:var(--accent)}
+
+/* focus is visible for the keyboard only, so nothing looks boxed on open */
+.qr__close:focus{outline:none}
+.copybtn:focus,.qlink:focus,.cta:focus,.job__btn:focus{outline:none}
+.qr__close:focus-visible,.copybtn:focus-visible,.qlink:focus-visible,.cta:focus-visible,.job__btn:focus-visible,
+.langpick__btn:focus-visible,.nav a:focus-visible,.soc a:focus-visible,.langpick__menu a:focus-visible{
+  outline:2px solid var(--accent);outline-offset:5px;border-radius:2px}
+
+/* the dialog itself takes focus when it opens, so no control looks boxed */
+.qr:focus,.qr:focus-visible{outline:none}
+
+/* short screens: keep the whole accounts panel and its close control visible */
+@media (max-height:900px){
+  .soc a{padding-block:.55rem}
+  .qr__card--soc{gap:.5rem;padding-block:1rem}
+  .qr__card--soc h3{font-size:1.25rem}
+}
