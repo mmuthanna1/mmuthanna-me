@@ -668,3 +668,9 @@ html:is([lang="ar"],[lang="fa"]) .job__role{font-size:clamp(1.2rem,1.9vw,1.6rem)
 html:is([lang="ar"],[lang="fa"]) .kicker{font-weight:600;letter-spacing:0;font-size:clamp(.95rem,1.15vw,1.05rem)}
 html .job__btn[aria-expanded="true"] .job__role{color:inherit}
 html .job__btn:hover .job__role{color:var(--accent)}
+
+/* the appearance reset must not repaint the solid button or square the round controls */
+.btn--solid{color:var(--paper);border-radius:0}
+.btn--solid:hover{color:var(--paper-2)}
+.btn--ghost{color:var(--ink)}
+.totop{border-radius:50%;background:var(--paper-2);border:1px solid var(--rule);color:var(--ink)}
