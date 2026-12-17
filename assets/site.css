@@ -233,8 +233,8 @@ html[lang="ar"] .qr__close{font-size:.94rem}
 .reveal.in{opacity:1;transform:none}
 
 /* skip link */
-.skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:70}
-.skip:focus{inset-inline-start:.5rem}
+.skip{position:absolute;inset-inline-start:.5rem;top:0;transform:translateY(-160%);transition:transform .18s ease;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:70}
+.skip:focus{transform:none}
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
@@ -674,3 +674,6 @@ html .job__btn:hover .job__role{color:var(--accent)}
 .btn--solid:hover{color:var(--paper-2)}
 .btn--ghost{color:var(--ink)}
 .totop{border-radius:50%;background:var(--paper-2);border:1px solid var(--rule);color:var(--ink)}
+
+/* the page must never scroll sideways: no element may sit outside the viewport, in any direction or script */
+body{overflow-x:clip}
