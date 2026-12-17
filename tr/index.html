@@ -49,6 +49,8 @@
 <meta property="og:locale:alternate" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f7f2e9">
+<meta name="robots" content="index,follow,max-image-preview:large">
+
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/fonts.css?v=fa59b262">
 <link rel="stylesheet" href="../assets/fonts-extra.css?v=d28c2a44">
@@ -57,32 +59,82 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Muhammed Müsenna",
-  "alternateName": "محمد مثنى",
-  "jobTitle": "Senior Digital Marketing & AI Specialist",
-  "email": "mailto:info@mmuthanna.com",
-  "url": "https://mmuthanna.me/",
-  "sameAs": [
-    "https://www.linkedin.com/in/muhammed-musenna",
-    "https://www.youtube.com/@mmuthanna0"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Istanbul",
-    "addressCountry": "TR"
-  },
-  "knowsLanguage": [
-    "ar",
-    "tr",
-    "en"
-  ],
-  "knowsAbout": [
-    "Performance marketing",
-    "Content production",
-    "Creative direction",
-    "AI automation",
-    "Conversion rate optimisation"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://mmuthanna.me/#person",
+      "name": "Muhammed Müsenna",
+      "alternateName": [
+        "محمد مثنى",
+        "Muhammed Musenna",
+        "Mohammed Muthanna"
+      ],
+      "jobTitle": "Kıdemli Dijital Pazarlama ve Yapay Zekâ Uzmanı",
+      "description": "Pazarlamanın mühendislikle buluştuğu yer. Kampanyayı planlıyorum, içeriği üretiyorum ve onu taşıyan sistemleri ve sayfaları kuruyorum.",
+      "image": "https://mmuthanna.me/assets/photo.jpg",
+      "email": "mailto:info@mmuthanna.com",
+      "url": "https://mmuthanna.me/",
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammed-musenna",
+        "https://www.instagram.com/mmuthannax/",
+        "https://www.instagram.com/mmuthanna0/",
+        "https://www.tiktok.com/@mmuthannax",
+        "https://www.tiktok.com/@mmuthanna0",
+        "https://www.youtube.com/@mmuthannax",
+        "https://www.youtube.com/@mmuthanna0",
+        "https://x.com/mmuthanna0",
+        "https://www.snapchat.com/add/mmuthanna0"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Istanbul",
+        "addressCountry": "TR"
+      },
+      "knowsLanguage": [
+        "ar",
+        "tr",
+        "en"
+      ],
+      "knowsAbout": [
+        "Performance marketing",
+        "Meta Ads",
+        "Google Ads",
+        "Content production",
+        "Creative direction",
+        "Video production",
+        "SEO",
+        "Conversion rate optimisation",
+        "Generative AI for marketing",
+        "Marketing automation"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://mmuthanna.me/#website",
+      "url": "https://mmuthanna.me/",
+      "name": "Muhammed Müsenna",
+      "inLanguage": "tr",
+      "publisher": {
+        "@id": "https://mmuthanna.me/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://mmuthanna.me/tr/#page",
+      "url": "https://mmuthanna.me/tr/",
+      "name": "Muhammed Müsenna — Kıdemli Dijital Pazarlama ve Yapay Zekâ Uzmanı",
+      "inLanguage": "tr",
+      "isPartOf": {
+        "@id": "https://mmuthanna.me/#website"
+      },
+      "about": {
+        "@id": "https://mmuthanna.me/#person"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://mmuthanna.me/assets/og-tr.png"
+      }
+    }
   ]
 }
 </script>
