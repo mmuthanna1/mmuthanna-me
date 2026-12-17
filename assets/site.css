@@ -465,3 +465,28 @@ html[lang="ar"] .job__hint{font-size:.86rem;letter-spacing:0;text-transform:none
 
 .job__btn{display:block;text-align:center}
 .job__hint{margin-inline:auto}
+
+/* ---------- scripts for the added languages ---------- */
+html[lang="ko"]{--f-display:'Instrument Serif','Noto Serif KR',serif;--f-text:'Inter','Noto Sans KR',system-ui,sans-serif;--track:.04em}
+html[lang="hi"]{--f-display:'Instrument Serif','Noto Serif Devanagari',serif;--f-text:'Inter','Noto Sans Devanagari',system-ui,sans-serif;--track:.02em}
+html[lang="fa"]{--f-display:'Noto Naskh Arabic','Instrument Serif',serif;--f-text:'IBM Plex Sans Arabic',sans-serif;--track:0em}
+html[lang="fa"] body{line-height:1.9}
+html[lang="fa"] p,html[lang="fa"] li,html[lang="fa"] dd{word-spacing:.03em}
+html[lang="fa"] .prop{line-height:1.85;max-width:44ch}
+html[lang="fa"] .what p,html[lang="fa"] .job li,html[lang="fa"] .skills p,html[lang="fa"] .certs p{line-height:1.9}
+html[lang="fa"] .hero__name{line-height:1.35;padding-block:.1em 0}
+html[lang="fa"] .tag{line-height:1.55;margin-block-start:.8rem}
+html[lang="fa"] .sec__head h2{line-height:1.4}
+html[lang="fa"] .disc{line-height:2.1;word-spacing:.08em}
+html[lang="fa"] .btn,html[lang="fa"] .cta,html[lang="fa"] .qlink,html[lang="fa"] .copybtn{letter-spacing:0;word-spacing:.05em}
+html[lang="fa"] .job__hint{letter-spacing:0;text-transform:none}
+html[lang="ko"] .hero__name,html[lang="hi"] .hero__name{font-size:clamp(2.4rem,6.8vw,7.8rem)}
+html:is([lang="ko"],[lang="hi"]) .tag{font-style:normal}
+
+/* sixteen languages: the menu scrolls instead of running off the screen */
+.langpick__menu{max-height:min(70vh,26rem);overflow-y:auto;overscroll-behavior:contain}
+
+/* the accounts dialog must fit and scroll on a small phone */
+.qr__card{max-height:88vh;overflow-y:auto;overscroll-behavior:contain}
+.qr__card--soc{gap:.9rem}
+.soc a{padding-block:.8rem}
