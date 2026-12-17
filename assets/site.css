@@ -450,3 +450,18 @@ html[lang="ar"] .soc__note{letter-spacing:0;text-transform:none;font-size:.9rem}
 .soc a:hover .soc__name,.soc a:hover .soc__note{color:var(--accent)}
 /* section heading without a number */
 .sec__head h2{margin-block-start:0}
+
+/* the accordion's own label, instead of a drawn sign */
+.job__hint{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;
+  display:inline-block;margin-block-start:.55rem;font-size:.78rem;letter-spacing:var(--track);text-transform:uppercase;
+  color:var(--meta);border-block-end:1px solid var(--rule);padding-block-end:.12rem;transition:color .25s,border-color .25s}
+html[lang="ar"] .job__hint{font-size:.86rem;letter-spacing:0;text-transform:none;word-spacing:.05em}
+.job__btn:hover .job__hint,.job__btn[aria-expanded="true"] .job__hint{color:var(--accent);border-color:var(--accent)}
+/* comfortable tap targets */
+.nav a{padding-block:.55rem}
+.langpick__btn{min-height:2.6rem}
+.copybtn,.qlink,.cta,.qr__close{min-height:2.75rem;display:inline-flex;align-items:center}
+.job__btn{min-height:3.4rem}
+
+.job__btn{display:block;text-align:center}
+.job__hint{margin-inline:auto}
