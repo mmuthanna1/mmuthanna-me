@@ -288,3 +288,82 @@ html[lang="ar"] .qr__close{font-size:.94rem}
 [lang="ru"]:not(html){font-family:'Inter',system-ui,sans-serif}
 [lang="zh"]:not(html){font-family:'Noto Sans SC',system-ui,sans-serif}
 [lang="ja"]:not(html){font-family:'Noto Sans JP',system-ui,sans-serif}
+
+/* ---------- livelier browsing: still one identity ---------- */
+/* scroll-spy in the header */
+.nav a.is-active{color:var(--ink);border-block-end-color:var(--accent)}
+.nav a.is-active::after{content:"";display:inline-block;width:.3em;height:.3em;border-radius:50%;background:var(--accent);margin-inline-start:.4em;vertical-align:.08em}
+
+/* section rule that draws itself */
+.sec__head{position:relative}
+.sec__head::after{content:"";display:block;height:1px;background:var(--rule);margin-block-start:clamp(1rem,2vw,1.4rem);
+  transform:scaleX(0);transform-origin:50% 50%;transition:transform .9s cubic-bezier(.22,.68,.2,1)}
+.sec__head.in::after{transform:scaleX(1)}
+
+/* cards answer the pointer */
+.what article,.skills .grp{transition:transform .35s ease,background-color .35s ease}
+.what article:hover,.skills .grp:hover{transform:translateY(-2px)}
+.what article:hover .n,.skills .grp:hover h3{color:var(--accent)}
+.what .n,.skills h3{transition:color .3s}
+.job{border-radius:2px;transition:transform .35s ease,box-shadow .35s ease}
+.job:hover{transform:translateY(-2px);box-shadow:0 22px 50px -40px rgba(20,18,16,.55)}
+.job h3{transition:color .3s}
+.job:hover h3{color:var(--accent)}
+.facts>div{transition:transform .35s ease}
+.facts>div:hover{transform:translateY(-2px)}
+.facts>div:hover dd{color:var(--accent)}
+.facts dd{transition:color .3s}
+.certs>div{transition:transform .35s ease}
+.certs>div:hover{transform:translateY(-2px)}
+.certs h4{transition:color .3s}
+.certs>div:hover h4{color:var(--accent)}
+
+/* hairlines that draw themselves as each block arrives */
+.job,.what article{position:relative;border-block-start-color:transparent}
+.job::after,.what article::after{content:"";position:absolute;inset-block-start:0;inset-inline:0;height:1px;background:var(--rule);
+  transform:scaleX(0);transform-origin:50% 50%;transition:transform 1s cubic-bezier(.22,.68,.2,1)}
+.job.in::after,.what article.in::after{transform:scaleX(1)}
+
+/* pointer light in the hero */
+.hero__glow{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(320px 320px at var(--mx,50%) var(--my,30%),color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%)}
+@media (hover:hover) and (pointer:fine){.hero:hover .hero__glow{opacity:1}}
+
+/* quiet back to top */
+.totop{position:fixed;inset-block-end:1.2rem;inset-inline-end:1.2rem;z-index:55;width:2.7rem;height:2.7rem;border-radius:50%;
+  display:grid;place-items:center;background:var(--paper-2);border:1px solid var(--rule);color:var(--ink);cursor:pointer;
+  opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease,color .25s,border-color .25s;
+  box-shadow:0 18px 40px -28px rgba(20,18,16,.6)}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{color:var(--accent);border-color:var(--accent)}
+.totop span{font-size:.95rem;line-height:1}
+
+@media (prefers-reduced-motion:reduce){
+  .sec__head::after,.job::after,.what article::after{transform:scaleX(1)}
+  .hero__glow{display:none}
+}
+
+/* ---------- Arabic: balanced rhythm, not loose ---------- */
+html[lang="ar"] body{line-height:1.85}
+html[lang="ar"] p,html[lang="ar"] li,html[lang="ar"] dd{word-spacing:.03em}
+html[lang="ar"] .prop{line-height:1.8;max-width:44ch}
+html[lang="ar"] .what p,html[lang="ar"] .job li,html[lang="ar"] .skills p,html[lang="ar"] .certs p{line-height:1.85}
+html[lang="ar"] .job li+li{margin-block-start:.45rem}
+html[lang="ar"] .what h3,html[lang="ar"] .job h3,html[lang="ar"] .skills h3{margin-block-end:.6rem}
+html[lang="ar"] .hero__name{line-height:1.32;padding-block:.08em 0}
+html[lang="ar"] .tag{line-height:1.5;margin-block-start:.75rem}
+html[lang="ar"] .sec__head h2{line-height:1.35;margin-block-start:.65rem}
+html[lang="ar"] .facts dd{line-height:1.5}
+html[lang="ar"] .disc{line-height:2.1;word-spacing:.08em}
+html[lang="ar"] .nav{gap:clamp(1.1rem,2.4vw,2.2rem)}
+html[lang="ar"] .job .org{margin-block-start:.5rem;line-height:1.6}
+html[lang="ar"] .job .when{margin-block-start:.45rem}
+html[lang="ar"] .edu .degree .org{margin-block-start:.5rem}
+html[lang="ar"] .certs h4{line-height:1.6}
+html[lang="ar"] .qrcard p{line-height:1.6}
+html[lang="ar"] .langpick__menu a{line-height:1.7}
+html[lang="ar"] .btn{letter-spacing:0;word-spacing:.06em}
+html[lang="ar"] .cta,html[lang="ar"] .qlink{letter-spacing:0;word-spacing:.05em}
+
+/* anchors clear the sticky header */
+section[id]{scroll-margin-block-start:clamp(4.5rem,7vw,6.2rem)}
