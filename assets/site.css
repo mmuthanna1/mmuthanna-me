@@ -218,7 +218,9 @@ html[lang="ar"] .qrcard p{font-size:.9rem}
 .soc a{display:flex;align-items:center;justify-content:space-between;padding-block:.95rem;border-block-start:1px solid var(--rule);
   font-size:1.05rem;letter-spacing:.02em;transition:color .25s}
 .soc a:last-child{border-block-end:1px solid var(--rule)}
-.soc a span{color:var(--accent)}
+.soc a .soc__arrow{color:var(--accent)}
+.soc__name{color:var(--ink)}
+.soc__note{color:var(--meta)}
 .soc a:hover{color:var(--accent)}
 .qr__close{font-family:inherit;font-size:.86rem;letter-spacing:var(--track);text-transform:uppercase;background:none;border:0;
   border-block-end:1px solid var(--accent);color:var(--ink);padding:.3rem 0;cursor:pointer}
@@ -490,3 +492,53 @@ html:is([lang="ko"],[lang="hi"]) .tag{font-style:normal}
 .qr__card{max-height:88vh;overflow-y:auto;overscroll-behavior:contain}
 .qr__card--soc{gap:.9rem}
 .soc a{padding-block:.8rem}
+
+/* ---------- quiet graphic marks: hairlines and dots, never controls ---------- */
+/* a short accent rule under each section title */
+.sec__head h2{position:relative}
+.sec__head h2::after{content:"";display:block;width:2.2rem;height:2px;background:var(--accent);margin:clamp(.7rem,1.6vw,1rem) auto 0;
+  transform:scaleX(0);transform-origin:50% 50%;transition:transform .8s .15s cubic-bezier(.22,.68,.2,1)}
+.sec__head.in h2::after{transform:scaleX(1)}
+
+/* a hairline dot above each fact label */
+.facts dt{position:relative;padding-block-start:.85rem}
+.facts dt::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:50%;width:4px;height:4px;border-radius:50%;
+  background:var(--accent);transform:translateX(-50%);opacity:.55}
+
+/* print-style corner marks on the QR card */
+.qrcard{position:relative}
+.qrcard::before,.qrcard::after{content:"";position:absolute;width:12px;height:12px;border:1px solid var(--accent);opacity:.55}
+.qrcard::before{inset-block-start:6px;inset-inline-start:6px;border-inline-end:0;border-block-end:0}
+.qrcard::after{inset-block-end:6px;inset-inline-end:6px;border-inline-start:0;border-block-start:0}
+
+/* the tool strip fades at the edges instead of cutting */
+.strip{position:relative}
+.strip::before,.strip::after{content:"";position:absolute;inset-block:0;width:clamp(2rem,6vw,5rem);z-index:2;pointer-events:none}
+.strip::before{inset-inline-start:0;background:linear-gradient(to right,var(--paper-2),transparent)}
+.strip::after{inset-inline-end:0;background:linear-gradient(to left,var(--paper-2),transparent)}
+html[dir="rtl"] .strip::before{background:linear-gradient(to left,var(--paper-2),transparent)}
+html[dir="rtl"] .strip::after{background:linear-gradient(to right,var(--paper-2),transparent)}
+
+/* two hairline crosses in the dark band */
+.band{position:relative}
+.band::before,.band::after{content:"";position:absolute;width:9px;height:9px;opacity:.5}
+.band::before{inset-block-start:clamp(1.2rem,3vw,2rem);inset-inline-start:clamp(1.2rem,3vw,2rem);
+  background:linear-gradient(var(--accent),var(--accent)) center/9px 1px no-repeat,linear-gradient(var(--accent),var(--accent)) center/1px 9px no-repeat}
+.band::after{inset-block-end:clamp(1.2rem,3vw,2rem);inset-inline-end:clamp(1.2rem,3vw,2rem);
+  background:linear-gradient(var(--accent),var(--accent)) center/9px 1px no-repeat,linear-gradient(var(--accent),var(--accent)) center/1px 9px no-repeat}
+
+@media (prefers-reduced-motion:reduce){.sec__head h2::after{transform:scaleX(1)}}
+
+/* ---------- official brand marks in the accounts list ---------- */
+.soc a{grid-template-columns:auto 1fr auto;align-items:center;gap:.2rem .85rem;padding-block:.85rem}
+.soc__icon{grid-row:1 / span 2;grid-column:1;width:1.15rem;height:1.15rem;fill:currentColor;color:var(--ink);opacity:.85;transition:color .25s,opacity .25s}
+.soc a:hover .soc__icon{color:var(--accent);opacity:1}
+.soc__name{grid-column:2}
+.soc__note{grid-column:2;display:inline-flex;align-items:center;gap:.45rem}
+.soc__arrow{grid-row:1 / span 2;grid-column:3;align-self:center}
+.soc__dot{width:5px;height:5px;border-radius:50%;background:var(--accent);display:inline-block}
+.soc__dot--vlog{background:transparent;border:1px solid var(--accent);opacity:.8}
+
+/* calm focus rings instead of a black box on the close control */
+.qr__close:focus,.qr__close:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+.langpick__menu a:focus-visible,.soc a:focus-visible,.nav a:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
