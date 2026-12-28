@@ -98,7 +98,7 @@ def shell(l, p, title, desc, body, red=False):
 <html lang="{hl(l)}" dir="{c['dir']}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 {pick}<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{url(l, p)}">
