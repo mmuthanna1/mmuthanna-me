@@ -23,10 +23,11 @@ VIDEOS = [('Zxu7lBqT-nc', 'e5'), ('XCSD-Fz-blc', 'e2'), ('kbcZllsIq4g', 'e3'), (
 SHORTS = [('1yCqDTKXIok', 'اكتشاف فني مذهل في محطة القطار'), ('qugJIxHiLCc', 'المدرسة التي كانت تقبل 4 طلاب فقط سنويا'), ('6Hu7_On1EUE', 'كيف تختار ركوة القهوة التركية'),
           ('5R42pwt63oM', 'اول مرة ارى قرن غزال حقيقي'), ('uc0gIhw0UmY', 'طريقة صوص المنمن التركي'), ('R25g4UvanSg', 'تجربة أغرب بطاطس')]
 # CV: which texts belong to content creation (c) and which to marketing (m). x shows only when nothing is filtered.
-WHAT = [('c', 't1', (1, 2)), ('m', 't2', (0, 4))]
-JOBS = [(1, 'c', 2017, 2027, None), (2, 'm', 2021.08, 2025, None), (0, 'm', 2025, 2027, (0, 5, 7, 6, 1, 2, 3, 4)), (3, 'x', 2025, 2027, None), (4, 'x', 2025, 2026, None)]
-SKILLS = [(2, 'c', 1), (0, 'm', 0), (1, 'm', 0), (4, 'm', 0), (3, 'cm', 0), (5, 'x', 0)]
-TOOLS = ['Premiere Pro', 'CapCut', 'Illustrator', 'YouTube Studio', 'Midjourney', 'Runway', 'ElevenLabs', 'UGC', 'Meta Ads', 'Google Ads', 'GA4', 'GTM', 'Looker Studio', 'SEO', 'CRO']
+# Which filter shows each part of the CV: c content, m marketing, x only "all". Every text of src/content is shown,
+# open, with nothing shortened or left out (his decision, 28 December 2026).
+WHAT = ['m', 'c', 'c', 'cm', 'm', 'cm']
+JOBS = [(1, 'c', 2017, 2027), (2, 'm', 2021.08, 2025), (0, 'm', 2025, 2027), (3, 'x', 2025, 2027), (4, 'x', 2025, 2026)]
+SKILLS = [(2, 'c'), (0, 'm'), (1, 'm'), (3, 'cm'), (4, 'm'), (5, 'cm'), (6, 'cm')]
 BRANDS = ['Lamsat Shifae', 'Dukhoon Al Jood', 'Hiyakah', 'Al Kawthar', 'Beauty & Beyond', 'Cloudics']
 BRANDS_AR = ['لمسة شفاء', 'دخون الجود', 'حياكة', 'الكوثر', 'Beauty & Beyond', 'Cloudics']
 
@@ -121,7 +122,7 @@ def shell(l, p, title, desc, body, red=False):
     nav = ''.join(f'<a href="{url(l, q)}"{" aria-current=page" if q == p else ""}>{e(u[k])}</a>' for q, k in zip(PAGES, ('home', 'cv', 'pf')))
     alt = ''.join(f'<link rel="alternate" hreflang="{hl(x)}" href="{SITE}{url(x, p)}">\n' for x in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", p)}">'
     ld = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'inLanguage': hl(l), 'dateModified': UPDATED, 'url': SITE + url(l, p), 'mainEntity': {
-        '@type': 'Person', 'name': c['name'], 'alternateName': ['Muhammed Müsenna', 'محمد مثنى'], 'jobTitle': UI[l]['h1'], 'url': SITE + '/', 'image': SITE + '/assets/img/portrait-1100.webp',
+        '@type': 'Person', 'name': c['name'], 'alternateName': ['Muhammed Müsenna', 'محمد مثنى'], 'jobTitle': C[l]['role'], 'url': SITE + '/', 'image': SITE + '/assets/img/portrait-1100.webp',
         'email': MAIL, 'address': {'@type': 'PostalAddress', 'addressLocality': 'Istanbul', 'addressCountry': 'TR'}, 'knowsLanguage': ['ar', 'tr', 'en'], 'sameAs': [s[0] for s in c['soc']]}}
     # First visit to the bare address: open the visitor's own language. A choice from the menu is always kept.
     pick = ('<script>try{var s=localStorage.lang,L=%s;if(!s){s=(navigator.languages||[navigator.language]).map(function(x){return x.slice(0,2).toLowerCase()}).find(function(x){return L.indexOf(x)>-1})}'
@@ -196,30 +197,27 @@ def home(l):
 
 def cv(l):
     c, u = C[l], UI[l]
-    facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in c['facts'][:3])
-    what = ''.join(f'<div class="col" data-t="{t}"><h3>{e(u[k])}</h3>' + ''.join(f'<article><h4>{e(c["what"][i][0])}</h4><p>{e(c["what"][i][1])}</p></article>' for i in ids) + '</div>' for t, k, ids in WHAT)
+    facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in c['facts'])
+    assert len(WHAT) == len(c['what']) and len(SKILLS) == len(c['skills']) and len(JOBS) == len(c['jobs'])
+    what = ''.join(f'<article data-t="{t}"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for t, (a, b) in zip(WHAT, c['what']))
     jobs = ''
-    for i, t, a, b, order in JOBS:
+    for i, t, a, b in JOBS:
         j = c['jobs'][i]
-        li = [f'<li>{e(j["items"][k])}</li>' for k in (order or range(len(j['items'])))]
-        n = 0 if t == 'x' else 2
-        rest = f'<details class="rest"><summary>{e(c["more"])}</summary><ul>{"".join(li[n:])}</ul></details>' if len(li) > n else ''
-        first = f'<ul>{"".join(li[:n])}</ul>' if n else ''
         jobs += (f'<article class="job" data-t="{t}"><div class="span"><i style="inset-inline-start:{(a - 2017) * 10:.4g}%;width:{(b - a) * 10:.4g}%"></i></div>'
-                 f'<div class="who"><p class="when">{e(j["when"])}</p><h3>{e(j["role"])}</h3><p class="org">{e(j["org"])}</p></div><div class="did">{first}{rest}</div></article>')
+                 f'<div class="who"><p class="when">{e(j["when"])}</p><h3>{e(j["role"])}</h3><p class="org">{e(j["org"])}</p></div><ul>{"".join(f"<li>{e(x)}</li>" for x in j["items"])}</ul></article>')
     years = ''.join(f'<span style="inset-inline-start:{(y - 2017) * 10}%">{y}</span>' for y in (2017, 2020, 2023, 2026))
-    skills = ''.join(f'<details class="skill" data-t="{t}"{" open" if o else ""}><summary>{e(c["skills"][i][0])}</summary><p>{e(c["skills"][i][1])}</p></details>' for i, t, o in SKILLS)
+    skills = ''.join(f'<article class="skill" data-t="{t}"><h3>{e(c["skills"][i][0])}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in c['skills'][i][1].split(' · ')) + '</ul></article>' for i, t in SKILLS)
     certs = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in c['certs'])
     d = c['degree']
-    body = f'''<section class="hero top"><div class="w"><div class="txt"><h1>{e(c['h1'])}</h1><p class="role">{e(u['h1'])}</p><dl class="facts">{facts}</dl>
+    body = f'''<section class="hero top"><div class="w"><div class="txt"><h1>{e(c['h1'])}</h1><p class="role">{e(c['role'])}</p><p class="tag">{e(c['tag'])}</p><p>{e(c['prop'])}</p><p class="disc">{e(' · '.join(c['disc']))}</p><dl class="facts">{facts}</dl>
 <div class="act">{wa(l)}<button class="lnk" type="button" data-print>{e(u['pdf'])}</button></div></div>
 {stage(f'<img src="/assets/img/portrait-560.webp" srcset="/assets/img/portrait-560.webp 560w, /assets/img/portrait-1100.webp 1100w" sizes="(min-width:860px) 460px, 70vw" width="1100" height="1100" alt="{e(c["photo_alt"])}">')}</div></section>
 <div class="track"><div class="w">{tabs(l)}</div></div>
 <section><div class="w"><h2>{e(c['heads'][1])}</h2><div class="jobs"><div class="years" aria-hidden="true">{years}</div>{jobs}</div></div></section>
 <section class="white"><div class="w"><h2>{e(c['heads'][0])}</h2><div class="cols">{what}</div></div></section>
-<section><div class="w"><h2>{e(c['heads'][2])}</h2><div class="skills">{skills}</div><ul class="tools" dir="ltr">{''.join(f'<li>{e(x)}</li>' for x in TOOLS)}</ul></div></section>
+<section><div class="w"><h2>{e(c['heads'][2])}</h2><div class="skills">{skills}</div><ul class="tools" dir="ltr">{''.join(f'<li>{e(x)}</li>' for x in c['tools'])}</ul></div></section>
 <section class="white"><div class="w"><h2>{e(c['heads'][3])}</h2><div class="degree"><h3>{e(d[0])}</h3><p>{e(d[1])}</p><p>{e(d[2])} · {e(d[3])}</p></div><ul class="certs">{certs}</ul></div></section>'''
-    shell(l, 'cv/', f'{u["cv"]} | {c["name"]}', f'{c["name"]}: {u["h1"]}. {u["intro"]}', body, True)
+    shell(l, 'cv/', f'{u["cv"]} | {c["name"]}', c['desc'], body, True)
 
 
 def portfolio(l):
