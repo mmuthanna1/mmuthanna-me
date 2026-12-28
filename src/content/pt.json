@@ -1,0 +1,331 @@
+{
+ "lang": "pt",
+ "dir": "ltr",
+ "title": "Muhammed Müsenna — Especialista sénior em marketing digital e IA",
+ "desc": "Especialista sénior em marketing digital e IA. Marketing de performance, produção de conteúdo, direção criativa, sistemas de IA e construção digital. Onde o marketing encontra a engenharia.",
+ "locale": "pt_PT",
+ "skip": "Saltar para o conteúdo",
+ "name": "Muhammed Müsenna",
+ "navlabel": "Secções",
+ "nav": [
+  "O que faço",
+  "Percurso",
+  "Competências",
+  "Formação",
+  "Contacto"
+ ],
+ "langname": "Português",
+ "role": "Especialista sénior em marketing digital e IA",
+ "h1": "Muhammed Müsenna",
+ "tag": "Onde o marketing encontra a engenharia.",
+ "prop": "Planeio a campanha, produzo o conteúdo e construo os sistemas e as páginas que a sustentam.",
+ "disc": [
+  "Marketing de performance",
+  "Produção de conteúdo",
+  "Direção criativa",
+  "Sistemas de IA",
+  "Construção digital"
+ ],
+ "contact": "Falar comigo",
+ "social": "Redes sociais",
+ "photo_alt": "Muhammed Müsenna",
+ "facts": [
+  [
+   "Base",
+   "Istambul, Turquia"
+  ],
+  [
+   "No setor desde",
+   "2017"
+  ],
+  [
+   "Idiomas",
+   "Árabe · Turco · Inglês"
+  ],
+  [
+   "Foco",
+   "Performance · Conteúdo · IA"
+  ]
+ ],
+ "tools": [
+  "Meta Ads",
+  "Google Ads",
+  "GA4",
+  "GTM",
+  "Looker Studio",
+  "n8n",
+  "Make",
+  "Zapier",
+  "Premiere Pro",
+  "Illustrator",
+  "CapCut",
+  "YouTube Studio",
+  "Midjourney",
+  "Runway",
+  "ElevenLabs",
+  "WhatsApp Business API",
+  "GEO / AEO",
+  "SEO",
+  "CRO",
+  "UGC"
+ ],
+ "what": [
+  [
+   "Marketing de performance",
+   "Campanhas pagas em Meta, Google, TikTok, LinkedIn, YouTube, Snapchat, Pinterest, Amazon e redes programáticas. Segmentação de audiências, acompanhamento de conversões com GA4 e GTM, tracking do lado do servidor e relatórios de ROAS e ROI em Looker Studio."
+  ],
+  [
+   "Produção de conteúdo",
+   "Ideia, guião, rodagem, imagens aéreas com drone, edição e publicação. UGC, conteúdo de marca, filmes promocionais, fotografia de produto, formato curto e longo, otimização de YouTube e reaproveitamento de conteúdo."
+  ],
+  [
+   "Direção criativa",
+   "Conceitos de campanha, estratégia de conteúdo, narrativa visual, guiões e planos de rodagem, voz de marca e a linha editorial que mantém um feed ou um canal coerentes."
+  ],
+  [
+   "Sistemas de IA e automação",
+   "Modelos de linguagem ligados à investigação, à redação e à operação com clientes. Fluxos em n8n, Make e Zapier, integrações por API e webhooks, canais de WhatsApp e GEO e AEO para que uma marca apareça nas respostas da IA."
+  ],
+  [
+   "E-commerce e CRO",
+   "Experiência de utilizador da loja, SEO técnico, landing pages e trabalho de funil, medidos pela taxa de conversão e pelo retorno do investimento publicitário."
+  ],
+  [
+   "Construção digital",
+   "Sites, painéis, ferramentas internas, integrações por API e agentes de IA. Escrevo código e uso desenvolvimento assistido por IA quando é mais rápido, para que a campanha e a página saiam da mesma mão."
+  ]
+ ],
+ "heads": [
+  "O que faço",
+  "Percurso",
+  "Competências",
+  "Formação e certificações",
+  "Contacto"
+ ],
+ "jobs": [
+  {
+   "role": "Especialista em marketing com IA e automação",
+   "org": "Freelance / consultor independente · Remoto",
+   "when": "jan. 2025 — atualidade",
+   "items": [
+    "Planeio e conduzo marketing com IA: montagem de campanhas, segmentação de audiências, textos e criativos assistidos por IA e relatórios de desempenho.",
+    "Desenho e construo fluxos automatizados que ligam sistemas de negócio por API e webhooks, incluindo mapeamento de dados, tratamento de erros e testes.",
+    "Integro modelos de linguagem na operação com clientes para classificar pedidos, redigir conteúdo e preparar primeiras respostas, com revisão humana antes de qualquer envio.",
+    "Monto canais de mensagens com clientes e pipelines de CRM, incluindo WhatsApp Business, para que cada contacto fique registado, organizado e acompanhado.",
+    "Mapeio o processo e os requisitos antes de automatizar e documento cada fluxo entregue.",
+    "Giro media paga em Google, Meta, TikTok, LinkedIn, YouTube, Snapchat, Pinterest, Amazon e redes programáticas, além de publicidade em IA e visibilidade em motores de resposta em OpenAI Ads, Google AI Overviews, Microsoft Copilot Ads e Perplexity.",
+    "Meço e reporto com GA4, GTM, Looker Studio e tracking do lado do servidor; automatizo fluxos com n8n, Make e Zapier.",
+    "Uso engenharia de prompts para investigação, ideação, redação e guiões assistidos por IA nos fluxos de marketing."
+   ]
+  },
+  {
+   "role": "Especialista em conteúdo digital e redes sociais",
+   "org": "YouTube · Freelance · Turquia, remoto",
+   "when": "2017 — atualidade",
+   "items": [
+    "Giro um canal de YouTube (@mmuthanna0) e produzo conteúdo pago para marcas de ponta a ponta: ideia, guião, rodagem, edição e publicação.",
+    "Vídeos UGC para várias marcas e empresas, pensados para funcionar como publicações orgânicas e como anúncios pagos.",
+    "Parcerias de conteúdo de marca e colaborações pagas, além de campanhas de afiliação em várias plataformas.",
+    "Cobertura de eventos e viagens transformada em pacotes visuais completos.",
+    "Vlogs de viagem e exploração com opiniões honestas sobre lugares e serviços, apoiados na identidade do canal, na estratégia de conteúdo e na análise de desempenho.",
+    "Consultoria em criação de conteúdo para pessoas e empresas, além de workshops e formações.",
+    "Produção: guiões, rodagem, imagens aéreas com drone, edição de vídeo profissional e fotografia de produto."
+   ]
+  },
+  {
+   "role": "Especialista em marketing digital e e-commerce",
+   "org": "Smart Basic Company (Assas Al-Dhakia) · Tempo inteiro · Riade, Arábia Saudita",
+   "when": "fev. 2021 — jan. 2025",
+   "items": [
+    "Planeie, executei e otimizei campanhas de aquisição pagas em Meta (Facebook e Instagram) e Google Ads para gerar vendas e interação.",
+    "Analisei o desempenho de campanhas e funis com Google Analytics e Meta Pixel para afinar a segmentação e melhorar o retorno do investimento publicitário (ROAS).",
+    "Melhorei a experiência de utilizador da loja online e o SEO técnico para sustentar a conversão.",
+    "Geri as redes sociais da empresa, a estratégia de marca e a produção de peças publicitárias."
+   ]
+  },
+  {
+   "role": "Responsável de recursos e concursos",
+   "org": "Al-Hassas Saudi Contracting Company · Arábia Saudita",
+   "when": "jan. 2025 — dez. 2026",
+   "items": [
+    "Geri a alocação de recursos e os processos de concurso, analisando propostas de fornecedores para apoiar decisões de candidatura.",
+    "Afinei estratégias de marketing B2B para apoiar o crescimento em projetos contratados."
+   ]
+  },
+  {
+   "role": "Analista de dados (por projeto)",
+   "org": "Abar Qatrah Contracting Foundation · Arábia Saudita",
+   "when": "jan. 2025 — dez. 2025",
+   "items": [
+    "Analisei dados operacionais de projetos para identificar estrangulamentos, ajudando a direção a ajustar estratégias de execução e a melhorar a precisão do acompanhamento.",
+    "Geri e monitorizei o orçamento de marketing e acompanhei as iniciativas em curso."
+   ]
+  }
+ ],
+ "more": "Ver detalhes",
+ "less": "Fechar",
+ "band": "Onde o marketing encontra a engenharia.",
+ "skills": [
+  [
+   "Crescimento e media paga",
+   "Meta Ads (Ads Manager) · Google Ads (Pesquisa, Performance Max, Shopping) · TikTok, Snapchat, LinkedIn, YouTube, X, Pinterest e Amazon Ads · Programática (The Trade Desk, Taboola, Teads) · Connected TV e nativo · Publicidade em podcasts · Segmentação e públicos semelhantes · Retargeting · Testes de criativos · Geração de contactos · Marketing B2B e ABM · Publicidade com influenciadores e UGC · SEO e SEM · Otimização da taxa de conversão"
+  ],
+  [
+   "Medição e analítica",
+   "Google Analytics 4 · Google Tag Manager · Tracking do lado do servidor · Meta Pixel e Conversions API · Search Console · Looker Studio · Acompanhamento de conversões · Custo de aquisição de cliente (CAC) · Análise de ROAS e ROI · Modelação de marketing mix · Testes A/B · Relatórios de KPI · Análise de campanhas e funis"
+  ],
+  [
+   "Conteúdo e criatividade",
+   "Estratégia de conteúdo · Direção criativa · Guiões · Storyboards e planos de rodagem · Produção e edição de vídeo · Imagens aéreas com drone · UGC e conteúdo de marca · Fotografia de produto · Vídeo curto e longo · Otimização de YouTube · Reaproveitamento de podcasts e vídeo · Correção de cor e som · Voz de marca"
+  ],
+  [
+   "IA e automação",
+   "Engenharia de prompts · Investigação e ideação com IA · Textos e guiões com IA · Geração de imagem e vídeo com IA (Midjourney, Higgsfield, Runway, Veo, Kling) · Voz e dobragem com IA (ElevenLabs) · Localização com IA · Generative Engine Optimisation (GEO) · Answer Engine Optimisation (AEO) · Marketing agêntico e agentes de IA · n8n · Make · Zapier · Integrações por API e webhooks · Revisão humana"
+  ],
+  [
+   "Web, comércio e CRM",
+   "SEO técnico · UX de loja online · Landing pages e funis · Otimização de conversão · CRM e canais de cliente · WhatsApp Business API · Automação de marketing · Email marketing · Painéis e ferramentas de relatório"
+  ],
+  [
+   "Entrega e operação",
+   "Gestão de projeto e risco · Concursos e avaliação de fornecedores · Planeamento de recursos · Análise de dados e relatórios · Mapeamento e documentação de processos · Workshops e formação"
+  ],
+  [
+   "Idiomas",
+   "Árabe (nativo) · Turco · Inglês"
+  ]
+ ],
+ "degree": [
+  "Licenciatura em Sistemas de Informação de Gestão",
+  "Universidade de Anadolu · Turquia",
+  "2026 — atualidade",
+  "Ensino à distância"
+ ],
+ "certs": [
+  [
+   "Especialização em Marketing Digital (200 horas)",
+   "ABA Belgelendirme · 2025"
+  ],
+  [
+   "Desenvolvimento de agentes de IA e introdução à IA generativa",
+   "BTK Akademi · 2026"
+  ],
+  [
+   "Automação de fluxos com n8n (QS101, n8n101–103)",
+   "n8n Academy · 2026"
+  ],
+  [
+   "API e testes de API, serviços web, Python e estruturas de dados",
+   "BTK Akademi · 2026"
+  ],
+  [
+   "Gestão de projeto e gestão de risco aplicadas",
+   "BTK Akademi · 2026"
+  ],
+  [
+   "Introdução ao DevOps",
+   "IBM / Coursera · 2024"
+  ]
+ ],
+ "copy": "Copiar e-mail",
+ "copied": "Copiado",
+ "qr": "Mostrar código QR",
+ "qr_alt": "Código QR que abre mmuthanna.me",
+ "qr_text": "Digitalize para abrir mmuthanna.me",
+ "soc": [
+  [
+   "https://www.linkedin.com/in/muhammed-musenna",
+   "LinkedIn",
+   "M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z",
+   [
+    "LinkedIn",
+    "↗"
+   ]
+  ],
+  [
+   "https://www.instagram.com/mmuthannax/",
+   "Instagram",
+   "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",
+   [
+    "Instagram",
+    "Marketing e IA",
+    "",
+    "↗"
+   ]
+  ],
+  [
+   "https://www.instagram.com/mmuthanna0/",
+   "Instagram",
+   "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",
+   [
+    "Instagram",
+    "Vlogs e viagens",
+    "",
+    "↗"
+   ]
+  ],
+  [
+   "https://www.tiktok.com/@mmuthannax",
+   "TikTok",
+   "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+   [
+    "TikTok",
+    "Marketing e IA",
+    "",
+    "↗"
+   ]
+  ],
+  [
+   "https://www.tiktok.com/@mmuthanna0",
+   "TikTok",
+   "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z",
+   [
+    "TikTok",
+    "Vlogs e viagens",
+    "",
+    "↗"
+   ]
+  ],
+  [
+   "https://www.youtube.com/@mmuthannax",
+   "YouTube",
+   "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
+   [
+    "YouTube",
+    "Marketing e IA",
+    "",
+    "↗"
+   ]
+  ],
+  [
+   "https://www.youtube.com/@mmuthanna0",
+   "YouTube",
+   "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
+   [
+    "YouTube",
+    "Vlogs e viagens",
+    "",
+    "↗"
+   ]
+  ],
+  [
+   "https://x.com/mmuthanna0",
+   "X",
+   "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
+   [
+    "X",
+    "↗"
+   ]
+  ],
+  [
+   "https://www.snapchat.com/add/mmuthanna0",
+   "Snapchat",
+   "M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z",
+   [
+    "Snapchat",
+    "↗"
+   ]
+  ]
+ ],
+ "footer": "© 2026 Muhammed Müsenna · mmuthanna.me"
+}
