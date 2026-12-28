@@ -27,6 +27,14 @@ VIDEOS = [('Zxu7lBqT-nc', 'e5'), ('XCSD-Fz-blc', 'e2'), ('kbcZllsIq4g', 'e3'), (
 WHAT = ['m', 'c', 'c', 'cm', 'm', 'cm']
 JOBS = [(0, 'm', 2025, 2027), (1, 'c', 2017, 2027), (2, 'm', 2021.08, 2025), (3, 'x', 2025, 2027), (4, 'x', 2025, 2026)]
 SKILLS = [(0, 'm'), (1, 'm'), (2, 'c'), (3, 'cm'), (4, 'm'), (5, 'cm'), (6, 'cm')]
+# Tools he works with, from his own CVs and notes in Drive. First number: the skill group that gives the title.
+TOOLS = [(0, 'm', 'Meta Ads,Meta Business Suite,Google Ads,YouTube Ads,TikTok Ads,Snapchat Ads,LinkedIn Ads,X Ads,Pinterest Ads,Amazon Ads,The Trade Desk,Taboola,Teads'),
+         (1, 'm', 'Google Analytics 4,Google Tag Manager,Google Search Console,Looker Studio,Meta Pixel,Conversions API,Metricool,vidIQ'),
+         (2, 'c', 'Premiere Pro,Illustrator,CapCut,Canva,YouTube Studio,Jitter'),
+         (3, 'cm', 'ChatGPT,Claude,Claude Code,Gemini,Perplexity,NotebookLM,Midjourney,Higgsfield,Runway,Google Veo,Kling AI,ElevenLabs,n8n,Make,Zapier,MCP'),
+         (4, 'm', 'Salla,Zid,WhatsApp Business API,Microsoft Dynamics,Postman,SQL,Python,Git,GitHub'),
+         (5, 'cm', 'Google Workspace,Google Sheets,Notion,Obsidian')]
+LOGO = json.loads((R / 'art/tools.json').read_text())  # name: colour, path, fill rule. Simple Icons (CC0) and LobeHub icons (MIT).
 BRANDS = ['Lamsat Shifae', 'Dukhoon Al Jood', 'Hiyakah', 'Al Kawthar', 'Beauty & Beyond', 'Cloudics']
 BRANDS_AR = ['لمسة شفاء', 'دخون الجود', 'حياكة', 'الكوثر', 'Beauty & Beyond', 'Cloudics']
 
@@ -195,6 +203,15 @@ def home(l):
     shell(l, '', f'{c["name"]} | {u["h1"]}', c['desc'], body, True)
 
 
+slug = lambda n: re.sub(r'[^a-z0-9]+', '-', n.lower())
+
+
+def tool(n):
+    if n in LOGO:
+        return f'<li><svg viewBox="0 0 24 24" aria-hidden="true" style="color:{LOGO[n][0]}"><use href="{ver("tools.svg")}#{slug(n)}"/></svg><bdi>{e(n)}</bdi></li>'
+    return f'<li><i aria-hidden="true">{e(n.removeprefix("The ")[0].upper())}</i><bdi>{e(n)}</bdi></li>'
+
+
 def cv(l):
     c, u = C[l], UI[l]
     facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in c['facts'])
@@ -207,6 +224,7 @@ def cv(l):
                  f'<div class="who"><p class="when">{e(j["when"])}</p><h3>{e(j["role"])}</h3><p class="org">{e(j["org"])}</p></div><ul>{"".join(f"<li>{e(x)}</li>" for x in j["items"])}</ul></article>')
     years = ''.join(f'<span style="inset-inline-start:{(y - 2017) * 10}%">{y}</span>' for y in (2017, 2020, 2023, 2026))
     skills = ''.join(f'<article class="skill" data-t="{t}"><h3>{e(c["skills"][i][0])}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in re.split(r'\s*·\s*', c['skills'][i][1])) + '</ul></article>' for i, t in SKILLS)
+    tools = ''.join(f'<article data-t="{t}"><h3>{e(c["skills"][i][0])}</h3><ul>{"".join(map(tool, x.split(",")))}</ul></article>' for i, t, x in TOOLS)
     certs = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in c['certs'])
     d = c['degree']
     body = f'''<section class="hero top"><div class="w"><div class="txt"><h1>{e(c['h1'])}</h1><p class="role">{e(c['role'])}</p><p class="tag">{e(c['tag'])}</p><p>{e(c['prop'])}</p><p class="disc">{e(' · '.join(c['disc']))}</p><dl class="facts">{facts}</dl>
@@ -215,7 +233,7 @@ def cv(l):
 <div class="track"><div class="w">{tabs(l)}</div></div>
 <section><div class="w"><h2>{e(c['heads'][1])}</h2><div class="jobs"><div class="years" aria-hidden="true">{years}</div>{jobs}</div></div></section>
 <section class="white"><div class="w"><h2>{e(c['heads'][0])}</h2><div class="cols">{what}</div></div></section>
-<section><div class="w"><h2>{e(c['heads'][2])}</h2><div class="skills">{skills}</div><ul class="tools" dir="ltr">{''.join(f'<li>{e(x)}</li>' for x in c['tools'])}</ul></div></section>
+<section><div class="w"><h2>{e(c['heads'][2])}</h2><div class="skills">{skills}</div><h2 class="more">{e(u['tools'])}</h2><div class="tools">{tools}</div></div></section>
 <section class="white"><div class="w"><h2>{e(c['heads'][3])}</h2><div class="degree"><h3>{e(d[0])}</h3><p>{e(d[1])}</p><p>{e(d[2])} · {e(d[3])}</p></div><ul class="certs">{certs}</ul></div></section>'''
     shell(l, 'cv/', f'{u["cv"]} | {c["name"]}', c['desc'], body, True)
 
@@ -240,6 +258,8 @@ def extras():
 
 
 if __name__ == '__main__':
+    (OUT / 'assets/tools.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg">' + ''.join(
+        f'<symbol id="{slug(n)}" viewBox="0 0 24 24"><path{" fill-rule=" + chr(34) + r + chr(34) if r else ""} d="{p}"/></symbol>' for n, (_, p, r) in LOGO.items()) + '</svg>\n')
     for l in LANGS:
         home(l); cv(l); portfolio(l)
     extras()

@@ -47,27 +47,6 @@
    "Performance · Contenu · IA"
   ]
  ],
- "tools": [
-  "Meta Ads",
-  "Google Ads",
-  "GA4",
-  "GTM",
-  "Looker Studio",
-  "n8n",
-  "Make",
-  "Zapier",
-  "Premiere Pro",
-  "Illustrator",
-  "CapCut",
-  "YouTube Studio",
-  "Midjourney",
-  "Runway",
-  "ElevenLabs",
-  "WhatsApp Business API",
-  "GEO / AEO",
-  "SEO",
-  "CRO"
- ],
  "what": [
   [
    "Marketing de performance",
@@ -167,27 +146,27 @@
  "skills": [
   [
    "Croissance et médias payants",
-   "Meta Ads (Ads Manager) · Google Ads (Search, Performance Max, Shopping) · TikTok, Snapchat, LinkedIn, YouTube, X, Pinterest et Amazon Ads · Programmatique (The Trade Desk, Taboola, Teads) · Connected TV et natif · Publicité podcast · Ciblage d'audiences et lookalikes · Retargeting · Tests créatifs · Génération de leads · Marketing B2B et ABM · Publicité influenceurs · SEO et SEM · Optimisation du taux de conversion"
+   "Meta Ads (Ads Manager) · Google Ads (Search, Performance Max, Shopping) · TikTok, Snapchat, LinkedIn, YouTube, X, Pinterest et Amazon Ads · Programmatique (The Trade Desk, Taboola, Teads) · Connected TV et natif · Publicité podcast · Ciblage d'audiences et lookalikes · Retargeting · Tests créatifs · Génération de leads · Marketing B2B et ABM · Publicité influenceurs · SEO et SEM · Optimisation du taux de conversion · Stratégie de marketing digital · Marketing sur les réseaux sociaux · Gestion de campagnes · Positionnement de marque · Campagnes d’installation d’applications et d’abonnement"
   ],
   [
    "Mesure et analytique",
-   "Google Analytics 4 · Google Tag Manager · Tracking côté serveur · Meta Pixel et Conversions API · Search Console · Looker Studio · Suivi des conversions · Coût d'acquisition client (CAC) · Analyse ROAS et ROI · Marketing mix modelling · Tests A/B · Reporting KPI · Analyse de campagnes et de tunnels"
+   "Google Analytics 4 · Google Tag Manager · Tracking côté serveur · Meta Pixel et Conversions API · Search Console · Looker Studio · Suivi des conversions · Coût d'acquisition client (CAC) · Analyse ROAS et ROI · Marketing mix modelling · Tests A/B · Reporting KPI · Analyse de campagnes et de tunnels · Connaissance de l’audience · Analyse de l’engagement · Analyse marketing prédictive (bases) · Analyse de la valeur vie client (LTV) et de l’attrition"
   ],
   [
    "Contenu et création",
-   "Stratégie de contenu · Direction créative · Écriture de scripts · Storyboards et plans de tournage · Production et montage vidéo · Tournage au drone · Contenu de marque · Photo produit · Vidéo courte et longue · Optimisation YouTube · Réutilisation de podcasts et de vidéos · Étalonnage et son · Voix de marque"
+   "Stratégie de contenu · Direction créative · Écriture de scripts · Storyboards et plans de tournage · Production et montage vidéo · Tournage au drone · Contenu de marque · Photo produit · Vidéo courte et longue · Optimisation YouTube · Réutilisation de podcasts et de vidéos · Étalonnage et son · Voix de marque · Narration visuelle · Vidéos promotionnelles"
   ],
   [
    "IA et automatisation",
-   "Ingénierie de prompts · Recherche et idéation assistées par l'IA · Rédaction et scripts assistés par l'IA · Génération d'images et de vidéos par IA (Midjourney, Higgsfield, Runway, Veo, Kling) · Voix off et doublage par IA (ElevenLabs) · Localisation par IA · Generative Engine Optimisation (GEO) · Answer Engine Optimisation (AEO) · Marketing agentique et agents d'IA · n8n · Make · Zapier · Intégrations API et webhooks · Relecture humaine"
+   "Ingénierie de prompts · Recherche et idéation assistées par l'IA · Rédaction et scripts assistés par l'IA · Génération d'images et de vidéos par IA (Midjourney, Higgsfield, Runway, Veo, Kling) · Voix off et doublage par IA (ElevenLabs) · Localisation par IA · Generative Engine Optimisation (GEO) · Answer Engine Optimisation (AEO) · Marketing agentique et agents d'IA · n8n · Make · Zapier · Intégrations API et webhooks · Relecture humaine · Production créative avec l’IA · Montage vidéo assisté par IA · Réutilisation de contenu avec l’IA · IA conversationnelle et chatbots · Personnalisation par l’IA · Intégration de LLM · RAG · Évaluation d’agents IA · Automatisation des processus métier · Tests de workflows · Gestion des erreurs et supervision · Optimisation des coûts et des tokens"
   ],
   [
    "Web, commerce et CRM",
-   "SEO technique · UX de boutique en ligne · Pages d'atterrissage et tunnels · Optimisation de la conversion · CRM et pipelines clients · WhatsApp Business API · Automatisation marketing · Email marketing · Tableaux de bord et outils de reporting"
+   "SEO technique · UX de boutique en ligne · Pages d'atterrissage et tunnels · Optimisation de la conversion · CRM et pipelines clients · WhatsApp Business API · Automatisation marketing · Email marketing · Tableaux de bord et outils de reporting · Authentification API (OAuth 2.0) · Mappage et transformation de données (JSON) · Contrôle d’accès et sécurité des données"
   ],
   [
    "Livraison et opérations",
-   "Gestion de projet et des risques · Appels d'offres et évaluation fournisseurs · Planification des ressources · Analyse de données et reporting · Cartographie et documentation des processus · Ateliers et formation"
+   "Gestion de projet et des risques · Appels d'offres et évaluation fournisseurs · Planification des ressources · Analyse de données et reporting · Cartographie et documentation des processus · Ateliers et formation · BPMN 2.0 · Analyse des besoins · Optimisation des processus · Direction d’équipe · Analyse et résolution de problèmes · Planification et organisation · Gestion du temps · Présentation efficace · Communication · Apprentissage rapide"
   ],
   [
    "Langues",

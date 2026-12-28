@@ -192,3 +192,7 @@ _T3 = {
 }
 for _l, _u in UI.items():
     _u.update(zip('h1 t1 t2 intro e4 e5'.split(), _T3[_l]))
+
+# Title of the tools part of the CV.
+for _l, _t in {'en': 'Tools', 'ar': 'الأدوات', 'tr': 'Araçlar', 'ru': 'Инструменты', 'es': 'Herramientas', 'fr': 'Outils', 'zh': '工具', 'ja': 'ツール', 'de': 'Werkzeuge', 'pt': 'Ferramentas', 'it': 'Strumenti', 'nl': 'Tools', 'id': 'Alat', 'ko': '도구', 'hi': 'टूल', 'fa': 'ابزارها'}.items():
+    UI[_l]['tools'] = _t

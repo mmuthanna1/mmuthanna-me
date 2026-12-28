@@ -47,27 +47,6 @@
    "成果 · コンテンツ · AI"
   ]
  ],
- "tools": [
-  "Meta Ads",
-  "Google Ads",
-  "GA4",
-  "GTM",
-  "Looker Studio",
-  "n8n",
-  "Make",
-  "Zapier",
-  "Premiere Pro",
-  "Illustrator",
-  "CapCut",
-  "YouTube Studio",
-  "Midjourney",
-  "Runway",
-  "ElevenLabs",
-  "WhatsApp Business API",
-  "GEO / AEO",
-  "SEO",
-  "CRO"
- ],
  "what": [
   [
    "成果型マーケティング",
@@ -167,27 +146,27 @@
  "skills": [
   [
    "グロースと有料メディア",
-   "Meta Ads（Ads Manager）· Google Ads（検索、Performance Max、ショッピング）· TikTok、Snapchat、LinkedIn、YouTube、X、Pinterest、Amazon Ads · プログラマティック（The Trade Desk、Taboola、Teads）· Connected TV とネイティブ · ポッドキャスト広告 · オーディエンス設計と類似オーディエンス · リターゲティング · クリエイティブテスト · リード獲得 · B2B とアカウントベースドマーケティング · インフルエンサー広告 · SEO と SEM · コンバージョン率最適化"
+   "Meta Ads（Ads Manager）· Google Ads（検索、Performance Max、ショッピング）· TikTok、Snapchat、LinkedIn、YouTube、X、Pinterest、Amazon Ads · プログラマティック（The Trade Desk、Taboola、Teads）· Connected TV とネイティブ · ポッドキャスト広告 · オーディエンス設計と類似オーディエンス · リターゲティング · クリエイティブテスト · リード獲得 · B2B とアカウントベースドマーケティング · インフルエンサー広告 · SEO と SEM · コンバージョン率最適化 · デジタルマーケティング戦略 · ソーシャルメディアマーケティング · キャンペーン管理 · ブランドポジショニング · アプリインストール・サブスク獲得キャンペーン"
   ],
   [
    "計測と分析",
-   "Google Analytics 4 · Google Tag Manager · サーバーサイドトラッキング · Meta Pixel と Conversions API · Search Console · Looker Studio · コンバージョン計測 · 顧客獲得コスト（CAC）· ROAS と ROI 分析 · マーケティングミックスモデリング · A/B テスト · KPI レポート · キャンペーンとファネル分析"
+   "Google Analytics 4 · Google Tag Manager · サーバーサイドトラッキング · Meta Pixel と Conversions API · Search Console · Looker Studio · コンバージョン計測 · 顧客獲得コスト（CAC）· ROAS と ROI 分析 · マーケティングミックスモデリング · A/B テスト · KPI レポート · キャンペーンとファネル分析 · オーディエンスインサイト · エンゲージメント分析 · 予測マーケティング分析（基礎） · 顧客生涯価値（LTV）と解約率の分析"
   ],
   [
    "コンテンツとクリエイティブ",
-   "コンテンツ戦略 · クリエイティブディレクション · 台本執筆 · 絵コンテと撮影リスト · 映像制作と編集 · ドローン撮影 · ブランドコンテンツ · 商品撮影 · ショート/ロング映像 · YouTube 最適化 · ポッドキャストと映像の二次利用 · カラーと音の仕上げ · ブランドボイス"
+   "コンテンツ戦略 · クリエイティブディレクション · 台本執筆 · 絵コンテと撮影リスト · 映像制作と編集 · ドローン撮影 · ブランドコンテンツ · 商品撮影 · ショート/ロング映像 · YouTube 最適化 · ポッドキャストと映像の二次利用 · カラーと音の仕上げ · ブランドボイス · ビジュアルストーリーテリング · プロモーション動画"
   ],
   [
    "AI と自動化",
-   "プロンプトエンジニアリング · AI によるリサーチとアイデア出し · AI によるコピーと台本作成 · AI 画像・映像生成（Midjourney、Higgsfield、Runway、Veo、Kling）· AI ナレーションと吹き替え（ElevenLabs）· AI ローカライゼーション · Generative Engine Optimisation（GEO）· Answer Engine Optimisation（AEO）· エージェント型マーケティングと AI エージェント · n8n · Make · Zapier · API と webhook 連携 · 人によるレビュー"
+   "プロンプトエンジニアリング · AI によるリサーチとアイデア出し · AI によるコピーと台本作成 · AI 画像・映像生成（Midjourney、Higgsfield、Runway、Veo、Kling）· AI ナレーションと吹き替え（ElevenLabs）· AI ローカライゼーション · Generative Engine Optimisation（GEO）· Answer Engine Optimisation（AEO）· エージェント型マーケティングと AI エージェント · n8n · Make · Zapier · API と webhook 連携 · 人によるレビュー · AIによるクリエイティブ制作 · AIを活用した動画編集 · AIによるコンテンツ再活用 · 会話型AIとチャットボット · AIによるパーソナライゼーション · LLM連携 · RAG · AIエージェントの評価 · 業務プロセスの自動化 · ワークフローのテスト · エラー処理と監視 · コストとトークンの最適化"
   ],
   [
    "ウェブ・コマース・CRM",
-   "テクニカル SEO · EC ストアの UX · ランディングページとファネル · コンバージョン最適化 · CRM と顧客導線 · WhatsApp Business API · マーケティング自動化 · メールマーケティング · ダッシュボードとレポートツール"
+   "テクニカル SEO · EC ストアの UX · ランディングページとファネル · コンバージョン最適化 · CRM と顧客導線 · WhatsApp Business API · マーケティング自動化 · メールマーケティング · ダッシュボードとレポートツール · API認証（OAuth 2.0） · データマッピングと変換（JSON） · アクセス制御とデータセキュリティ"
   ],
   [
    "デリバリーと運用",
-   "プロジェクトとリスク管理 · 入札とサプライヤー評価 · 資材計画 · データ分析とレポート · 業務プロセスの可視化と文書化 · ワークショップと研修"
+   "プロジェクトとリスク管理 · 入札とサプライヤー評価 · 資材計画 · データ分析とレポート · 業務プロセスの可視化と文書化 · ワークショップと研修 · BPMN 2.0 · 要件分析 · プロセス最適化 · チームリーダーシップ · 問題分析と解決 · 計画と整理 · 時間管理 · 効果的なプレゼンテーション · コミュニケーション · 素早い学習"
   ],
   [
    "言語",
