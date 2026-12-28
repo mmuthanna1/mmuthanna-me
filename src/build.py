@@ -212,6 +212,12 @@ def tool(n):
     return f'<li><i aria-hidden="true">{e(n.removeprefix("The ")[0].upper())}</i><bdi>{e(n)}</bdi></li>'
 
 
+def fold(cls, t, title, items, is_open):
+    """One group that opens and closes. The count tells the visitor what is inside."""
+    return (f'<details class="fold {cls}" data-t="{t}"{" open" if is_open else ""}><summary><h3>{e(title)}</h3><span>{len(items)}</span></summary>'
+            f'<ul>{"".join(items)}</ul></details>')
+
+
 def cv(l):
     c, u = C[l], UI[l]
     facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in c['facts'])
@@ -223,8 +229,8 @@ def cv(l):
         jobs += (f'<article class="job" data-t="{t}"><div class="span"><i style="inset-inline-start:{(a - 2017) * 10:.4g}%;width:{(b - a) * 10:.4g}%"></i></div>'
                  f'<div class="who"><p class="when">{e(j["when"])}</p><h3>{e(j["role"])}</h3><p class="org">{e(j["org"])}</p></div><ul>{"".join(f"<li>{e(x)}</li>" for x in j["items"])}</ul></article>')
     years = ''.join(f'<span style="inset-inline-start:{(y - 2017) * 10}%">{y}</span>' for y in (2017, 2020, 2023, 2026))
-    skills = ''.join(f'<article class="skill" data-t="{t}"><h3>{e(c["skills"][i][0])}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in re.split(r'\s*·\s*', c['skills'][i][1])) + '</ul></article>' for i, t in SKILLS)
-    tools = ''.join(f'<article data-t="{t}"><h3>{e(c["skills"][i][0])}</h3><ul>{"".join(map(tool, x.split(",")))}</ul></article>' for i, t, x in TOOLS)
+    skills = ''.join(fold('skill', t, c['skills'][i][0], [f'<li>{e(x)}</li>' for x in re.split(r'\s*·\s*', c['skills'][i][1])], not k) for k, (i, t) in enumerate(SKILLS))
+    tools = ''.join(fold('kit', t, c['skills'][i][0], [tool(n) for n in x.split(',')], not k) for k, (i, t, x) in enumerate(TOOLS))
     certs = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in c['certs'])
     d = c['degree']
     body = f'''<section class="hero top"><div class="w"><div class="txt"><h1>{e(c['h1'])}</h1><p class="role">{e(c['role'])}</p><p class="tag">{e(c['tag'])}</p><p>{e(c['prop'])}</p><p class="disc">{e(' · '.join(c['disc']))}</p><dl class="facts">{facts}</dl>

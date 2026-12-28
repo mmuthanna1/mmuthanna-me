@@ -11,4 +11,6 @@ Home page, CV and portfolio in 16 languages. Static, served by GitHub Pages.
 - The CV shows every text of `src/content/*.json`, open and in full. Never shorten it or leave anything out.
 - UGC is not his field: never write it on the site.
 
+Skills and tools in the CV open and close by group (his request, 28 December 2026), with the count beside each title; the PDF always prints them all. Work history stays open.
+
 Tools in the CV: `TOOLS` in `src/build.py`, drawn with logos from `src/art/tools.json` (Simple Icons, CC0; LobeHub icons, MIT). The list comes from his own CVs and notes in Drive. Never shorten it (his request, 28 December 2026).
