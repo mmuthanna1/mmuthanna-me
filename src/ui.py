@@ -2,7 +2,6 @@
 
 The CV texts are not here: they are in src/content/*.json, word for word as Muhammed wrote them.
 """
-import re
 
 KEYS = ('h1 intro cta campaigns more_than google_unit google_text ig_unit ig_text fb_unit fb_text '
         'imp_unit tt_text sc_text k_visits k_imp k_buy k_chat k_spend _shot two t1 t2 all cv pf home '
@@ -148,29 +147,26 @@ def num(l, v):
     return f'{x:g}'.replace('.', f[2]) + unit
 
 
-_K2 = 'google_text ig_text fb_text tt_text sc_text own_text sales_unit chat_unit conv_unit vv_unit cur'.split()
+# His decision, 28 December 2026: no explaining sentences under the figures, only the figure and what it counts.
 _T2 = {
-'en': ['Search ads for a Saudi company, one full year, seen {imp_g} times.', 'More than {sales} SAR in recorded sales. The best campaign returned 20 times what it cost.', 'More than {imp_fb} impressions, and more than {chats} conversations from 12 campaigns.', 'And more than {conv} recorded conversions in one month.', 'And more than {vv} video views, over about 3 months.', 'on my own content. On Instagram, more than {month} in 30 days, and one reel passed {reel}.', 'recorded sales', 'conversations from 12 campaigns', 'recorded conversions', 'video views', 'SAR'],
-'ar': ['إعلانات بحث لشركة سعودية، سنة كاملة، ظهرت {imp_g} مرة.', 'وأكثر من {sales} ريال مبيعات مسجلة. وأفضل حملة رجعت 20 ضعف ما صرف عليها.', 'وأكثر من {imp_fb} ظهور، وأكثر من {chats} محادثة من 12 حملة.', 'وأكثر من {conv} تحويل مسجل في شهر واحد.', 'وأكثر من {vv} مشاهدة فيديو في حوالي 3 أشهر.', 'لمحتوى صنعته أو أشرفت عليه. وفي إنستقرام أكثر من {month} مشاهدة في 30 يوما، وريل واحد تجاوز {reel}.', 'مبيعات مسجلة', 'محادثة من 12 حملة', 'تحويل مسجل', 'مشاهدة فيديو', 'ريال'],
-'tr': ['Suudi bir şirket için tam bir yıl arama reklamı, {imp_g} gösterim.', 'Kaydedilen satış {sales} riyalin üzerinde. En iyi kampanya, harcananın 20 katını getirdi.', '{imp_fb} üzeri gösterim ve 12 kampanyadan {chats} üzeri görüşme.', 'Bir ayda {conv} üzeri kayıtlı dönüşüm.', 'Yaklaşık 3 ayda {vv} üzeri video izlenmesi.', 'kendi içeriklerimde. Instagram’da 30 günde {month} üzeri; tek bir reel {reel} üzerinde.', 'kayıtlı satış', '12 kampanyadan görüşme', 'kayıtlı dönüşüm', 'video izlenmesi', 'riyal'],
-'ru': ['Поисковая реклама для саудовской компании за целый год, показов: {imp_g}.', 'Более {sales} риалов зафиксированных продаж. Лучшая кампания вернула в 20 раз больше затрат.', 'Более {imp_fb} показов и более {chats} диалогов из 12 кампаний.', 'И более {conv} зафиксированных конверсий за месяц.', 'И более {vv} просмотров видео примерно за 3 месяца.', 'у моего контента. В Instagram более {month} за 30 дней, а один рилс набрал более {reel}.', 'продаж', 'диалогов из 12 кампаний', 'конверсий', 'просмотров видео', 'SAR'],
-'es': ['Anuncios de búsqueda para una empresa saudí, un año completo, con {imp_g} impresiones.', 'Más de {sales} riyales en ventas registradas. La mejor campaña devolvió 20 veces lo invertido.', 'Más de {imp_fb} de impresiones y más de {chats} conversaciones en 12 campañas.', 'Y más de {conv} conversiones registradas en un mes.', 'Y más de {vv} reproducciones de vídeo en unos 3 meses.', 'en mi contenido. En Instagram, más de {month} en 30 días, y un reel superó las {reel}.', 'en ventas registradas', 'conversaciones en 12 campañas', 'conversiones registradas', 'reproducciones de vídeo', 'SAR'],
-'fr': ['Annonces de recherche pour une entreprise saoudienne, une année complète, {imp_g} impressions.', 'Plus de {sales} riyals de ventes enregistrées. La meilleure campagne a rapporté 20 fois son coût.', 'Plus de {imp_fb} d’impressions et plus de {chats} conversations sur 12 campagnes.', 'Et plus de {conv} conversions enregistrées en un mois.', 'Et plus de {vv} vues vidéo en 3 mois environ.', 'sur mes contenus. Sur Instagram, plus de {month} en 30 jours, et un reel a dépassé {reel}.', 'de ventes enregistrées', 'conversations sur 12 campagnes', 'conversions enregistrées', 'vues vidéo', 'SAR'],
-'zh': ['为一家沙特公司投放搜索广告一整年，展示 {imp_g} 次。', '记录销售额超过 {sales} 沙特里亚尔，表现最好的广告带来 20 倍回报。', '展示超过 {imp_fb} 次，12 个广告系列带来超过 {chats} 次对话。', '一个月内记录转化超过 {conv} 次。', '约 3 个月内视频观看超过 {vv} 次。', '来自我自己的内容。Instagram 30 天超过 {month} 次，单条短视频超过 {reel} 次。', '记录销售额', '12 个广告系列的对话', '记录转化', '视频观看', 'SAR'],
-'ja': ['サウジアラビア企業の検索広告を1年間運用、表示 {imp_g} 回。', '記録された売上は {sales} リヤル以上。最も成果の高い広告は費用の20倍を売り上げました。', '表示は {imp_fb} 回以上、12キャンペーンで会話は {chats} 件以上。', '1か月で記録されたコンバージョンは {conv} 件以上。', '約3か月で動画視聴は {vv} 回以上。', '自分のコンテンツの実績。Instagram では30日間で {month} 回以上、リール1本で {reel} 回以上。', '記録された売上', '12キャンペーンの会話', '記録されたコンバージョン', '動画視聴', 'SAR'],
-'de': ['Suchanzeigen für ein saudisches Unternehmen, ein ganzes Jahr, {imp_g} Impressionen.', 'Mehr als {sales} Riyal erfasster Umsatz. Die beste Kampagne brachte das 20-Fache ihrer Kosten.', 'Mehr als {imp_fb} Impressionen und mehr als {chats} Gespräche aus 12 Kampagnen.', 'Dazu mehr als {conv} erfasste Conversions in einem Monat.', 'Dazu mehr als {vv} Videoaufrufe in rund 3 Monaten.', 'mit meinen eigenen Inhalten. Auf Instagram mehr als {month} in 30 Tagen, ein Reel kam auf über {reel}.', 'erfasster Umsatz', 'Gespräche aus 12 Kampagnen', 'erfasste Conversions', 'Videoaufrufe', 'SAR'],
-'pt': ['Anúncios de pesquisa para uma empresa saudita, um ano completo, com {imp_g} impressões.', 'Mais de {sales} riais em vendas registadas. A melhor campanha rendeu 20 vezes o que custou.', 'Mais de {imp_fb} de impressões e mais de {chats} conversas em 12 campanhas.', 'E mais de {conv} conversões registadas num mês.', 'E mais de {vv} visualizações de vídeo em cerca de 3 meses.', 'no meu conteúdo. No Instagram, mais de {month} em 30 dias, e um reel passou as {reel}.', 'em vendas registadas', 'conversas em 12 campanhas', 'conversões registadas', 'visualizações de vídeo', 'SAR'],
-'it': ['Annunci di ricerca per un’azienda saudita, un anno intero, {imp_g} impression.', 'Più di {sales} riyal di vendite registrate. La campagna migliore ha reso 20 volte il suo costo.', 'Più di {imp_fb} di impression e più di {chats} conversazioni da 12 campagne.', 'E più di {conv} conversioni registrate in un mese.', 'E più di {vv} visualizzazioni video in circa 3 mesi.', 'sui miei contenuti. Su Instagram più di {month} in 30 giorni, e un reel ha superato le {reel}.', 'di vendite registrate', 'conversazioni da 12 campagne', 'conversioni registrate', 'visualizzazioni video', 'SAR'],
-'nl': ['Zoekadvertenties voor een Saoedisch bedrijf, een heel jaar, {imp_g} vertoningen.', 'Meer dan {sales} riyal aan geregistreerde verkopen. De beste campagne bracht 20 keer de kosten op.', 'Meer dan {imp_fb} vertoningen en meer dan {chats} gesprekken uit 12 campagnes.', 'En meer dan {conv} geregistreerde conversies in één maand.', 'En meer dan {vv} videoweergaven in ongeveer 3 maanden.', 'op mijn eigen content. Op Instagram meer dan {month} in 30 dagen, en één reel ging over de {reel}.', 'geregistreerde verkopen', 'gesprekken uit 12 campagnes', 'geregistreerde conversies', 'videoweergaven', 'SAR'],
-'id': ['Iklan pencarian untuk perusahaan Arab Saudi, satu tahun penuh, {imp_g} tayangan.', 'Lebih dari {sales} riyal penjualan tercatat. Kampanye terbaik menghasilkan 20 kali biayanya.', 'Lebih dari {imp_fb} tayangan dan lebih dari {chats} percakapan dari 12 kampanye.', 'Dan lebih dari {conv} konversi tercatat dalam satu bulan.', 'Dan lebih dari {vv} penayangan video dalam sekitar 3 bulan.', 'untuk konten saya sendiri. Di Instagram lebih dari {month} dalam 30 hari, dan satu reel melewati {reel}.', 'penjualan tercatat', 'percakapan dari 12 kampanye', 'konversi tercatat', 'penayangan video', 'SAR'],
-'ko': ['사우디 기업의 검색 광고를 1년간 운영, 노출 {imp_g} 회.', '기록된 매출 {sales} 리얄 이상. 가장 성과가 좋은 캠페인은 비용의 20배를 벌었습니다.', '노출 {imp_fb} 회 이상, 12개 캠페인에서 대화 {chats}건 이상.', '한 달 동안 기록된 전환 {conv}건 이상.', '약 3개월간 동영상 조회 {vv} 회 이상.', '제 콘텐츠 기준. Instagram에서 30일 동안 {month} 회 이상, 릴스 한 편이 {reel} 회를 넘었습니다.', '기록된 매출', '12개 캠페인의 대화', '기록된 전환', '동영상 조회', 'SAR'],
-'hi': ['एक सऊदी कंपनी के सर्च विज्ञापन, पूरा एक साल, {imp_g} इंप्रेशन।', '{sales} रियाल से अधिक की दर्ज बिक्री। सबसे अच्छे अभियान ने लागत का 20 गुना लौटाया।', '{imp_fb} से अधिक इंप्रेशन और 12 अभियानों से {chats} से अधिक बातचीत।', 'एक महीने में {conv} से अधिक दर्ज कन्वर्ज़न।', 'लगभग 3 महीनों में {vv} से अधिक वीडियो व्यूज़।', 'मेरे अपने कंटेंट पर। Instagram पर 30 दिनों में {month} से अधिक, और एक रील {reel} के पार गई।', 'दर्ज बिक्री', '12 अभियानों से बातचीत', 'दर्ज कन्वर्ज़न', 'वीडियो व्यूज़', 'SAR'],
-'fa': ['تبلیغات جستجو برای یک شرکت سعودی، یک سال کامل، با {imp_g} نمایش.', 'بیش از {sales} ریال سعودی فروش ثبت‌شده. بهترین کمپین 20 برابر هزینه‌اش را برگرداند.', 'بیش از {imp_fb} نمایش و بیش از {chats} گفتگو از 12 کمپین.', 'و بیش از {conv} تبدیل ثبت‌شده در یک ماه.', 'و بیش از {vv} بازدید ویدیو در حدود 3 ماه.', 'برای محتوای خودم. در اینستاگرام بیش از {month} بازدید در 30 روز، و یک ریلز از {reel} گذشت.', 'فروش ثبت‌شده', 'گفتگو از 12 کمپین', 'تبدیل ثبت‌شده', 'بازدید ویدیو', 'ریال سعودی'],
+'en': ['recorded sales', 'SAR'],
+'ar': ['مبيعات مسجلة', 'ريال'],
+'tr': ['kayıtlı satış', 'riyal'],
+'ru': ['продаж', 'SAR'],
+'es': ['en ventas registradas', 'SAR'],
+'fr': ['de ventes enregistrées', 'SAR'],
+'zh': ['记录销售额', 'SAR'],
+'ja': ['記録された売上', 'SAR'],
+'de': ['erfasster Umsatz', 'SAR'],
+'pt': ['em vendas registadas', 'SAR'],
+'it': ['di vendite registrate', 'SAR'],
+'nl': ['geregistreerde verkopen', 'SAR'],
+'id': ['penjualan tercatat', 'SAR'],
+'ko': ['기록된 매출', 'SAR'],
+'hi': ['दर्ज बिक्री', 'SAR'],
+'fa': ['فروش ثبت\u200cشده', 'ریال سعودی'],
 }
 for _l, _u in UI.items():
-    assert len(_T2[_l]) == len(_K2), _l
     _u['n'] = {k: num(_l, v) for k, v in FIG.items()}
-    _u.update({k: t.format(**_u['n']).replace('..', '.') for k, t in zip(_K2, _T2[_l]) if k in ('own_text', 'sales_unit', 'cur')})
-    _u['own_text'] = re.match(r'[^.。।]+[.。।]', _u['own_text'])[0]
-    _u['fb_text'] = _u['tt_text'] = ''  # his decision, 28 December 2026: one round figure for each account, nothing after it
+    _u['sales_unit'], _u['cur'] = _T2[_l]
 UI['ja']['views'], UI['ko']['views'] = '回以上の再生', '회 이상 조회'

@@ -54,24 +54,23 @@ def more(l, value, unit, small='small'):
 def campaigns(l):
     """Five ad accounts: one round figure for each, with the screenshots."""
     u, n = UI[l], UI[l]['n']
-    rows = [('googleads', 'Google Ads', n['clicks'], u['google_unit'], u['google_text']),
-            ('instagram', 'Instagram', n['sales'] + ' ' + u['cur'], u['sales_unit'], u['ig_text']),
-            ('facebook', 'Facebook', n['reach'], u['fb_unit'], u['fb_text']),
-            ('tiktok', 'TikTok', n['imp_tt'], u['imp_unit'], u['tt_text']),
-            ('snapchat', 'Snapchat', n['imp_sc'], u['imp_unit'], u['sc_text'])]
+    rows = [('googleads', 'Google Ads', n['clicks'], u['google_unit']),
+            ('instagram', 'Instagram', n['sales'] + ' ' + u['cur'], u['sales_unit']),
+            ('facebook', 'Facebook', n['reach'], u['fb_unit']),
+            ('tiktok', 'TikTok', n['imp_tt'], u['imp_unit']),
+            ('snapchat', 'Snapchat', n['imp_sc'], u['imp_unit'])]
     out = ''
-    for ic, name, big, unit, text in rows:
-        tx = f'<p class="tx">{e(text)}</p>' if text else ''
-        out += f'<article class="card{" wide" if ic == "googleads" else ""}"><h3>{icon(ic)}{name}</h3><p class="big">{more(l, big, unit)}</p>{tx}{shot(ic, name, big, unit)}</article>'
+    for ic, name, big, unit in rows:
+        out += f'<article class="card{" wide" if ic == "googleads" else ""}"><h3>{icon(ic)}{name}</h3><p class="big">{more(l, big, unit)}</p>{shot(ic, name, big, unit)}</article>'
     return f'<div class="cards">{out}</div>'
 
 
-def videos(l):
+def videos(l, own=False):
     u, n = UI[l], UI[l]['n']
-    items = ''.join(f'<li>{more(l, n[a], u["views"])}<em>{e(u[a])}</em></li>' for a in ('v1', 'v2', 'v3'))
+    items = ''.join(f'<li>{more(l, n[a], u["views"])}</li>' for a in (('own',) if own else ()) + ('v1', 'v2', 'v3'))
     eps = ''.join(f'<a href="https://www.youtube.com/@mmuthanna0" target="_blank" rel="noopener">{pic(p, u[t], "(min-width:860px) 350px, 92vw")}<span>{e(u[t])}</span></a>'
                   for p, t in (('s2', 'e1'), ('s1', 'e2'), ('s3', 'e3')))
-    return f'<ul class="nums">{items}</ul><p class="own">{more(l, n["own"], u["views"], "span")} {e(u["own_text"])}</p><div class="eps">{eps}</div>'
+    return f'<ul class="nums">{items}</ul><div class="eps">{eps}</div>'
 
 
 def brands(l):
@@ -190,7 +189,7 @@ def portfolio(l):
     body = f'''<section class="intro small"><div class="w"><div><h1>{e(u['pf'])}</h1></div></div></section>
 <div class="track"><div class="w">{tabs(l)}</div></div>
 <div data-t="m"><section><div class="w"><p class="line">{e(u['t1'])}</p><h2>{e(u['campaigns'])}</h2>{campaigns(l)}</div></section>
-<section><div class="w"><h2>{e(u['videos'])}</h2>{videos(l)}</div></section>
+<section><div class="w"><h2>{e(u['videos'])}</h2>{videos(l, True)}</div></section>
 <section><div class="w"><h2>{e(u['brands'])}</h2>{brands(l)}</div></section></div>
 <div data-t="s"><section><div class="w"><p class="line">{e(u['t2'])}</p><h2>{e(c['what'][3][0])}</h2><ol class="steps">{steps}</ol><div class="what two">{sys_}</div></div></section></div>'''
     shell(l, 'portfolio/', f'{u["pf"]} | {c["name"]}', u['intro'], body)
