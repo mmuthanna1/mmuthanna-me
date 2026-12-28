@@ -34,25 +34,15 @@ def pic(n, alt, sizes, lazy=True):
             f'sizes="{sizes}" width="1280" height="720" alt="{e(alt)}"{" loading=lazy decoding=async" if lazy else ""}>')
 
 
-SHOT = {'googleads': ('google', 1600, 525), 'instagram': ('instagram', 1370, 1140), 'facebook': ('facebook', 1584, 968), 'tiktok': ('tiktok', 1362, 465), 'snapchat': ('snapchat', 1488, 405)}
+SHOT = {'googleads': [('google', 878, 288), ('keywords', 726, 388)], 'instagram': [('instagram', 758, 355)], 'facebook': [('facebook', 631, 290)],
+        'tiktok': [('tiktok', 776, 334)], 'snapchat': [('snapchat', 758, 333)]}
 
 
 def shot(ic, name, big, unit):
-    """The real screenshot of the ad account, shown in the card itself. Account names and numbers are cropped out."""
-    f, w, h = SHOT[ic]
-    return f'<a class="shot" href="/assets/img/ads-{f}.webp" target="_blank"><img src="/assets/img/ads-{f}.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(name)}: {e(big)} {e(unit)}"></a>'
-
-
-def line(series, a, b):
-    s = ''.join('<polyline class="%s" pathLength="1" points="%s"/>' % (c, ' '.join(f'{x},{y}' for x, y in p)) for p, c in zip(series, 'ab'))
-    return (f'<div class="plot" dir="ltr"><svg viewBox="-4 -6 608 172" preserveAspectRatio="none" aria-hidden="true">'
-            f'<path class="gr" d="M0 0H600M0 80H600M0 160H600"/>{s}</svg><p><span>{a}</span><span>{b}</span></p></div>')
-
-
-def bars(v, values=False):
-    m = max(v)
-    return '<div class="bars" dir="ltr" aria-hidden="true">' + ''.join(
-        f'<i style="--h:{max(2, x / m * 100):.0f}%">{f"<b>{x}</b>" if values else ""}</i>' for x in sorted(v, reverse=True)) + '</div>'
+    """The screenshots from his portfolio at their own size, never enlarged. Only the top strip with account names is cut."""
+    return '<div class="shots">' + ''.join(
+        f'<a class="shot" href="/assets/img/ads-{f}.webp" target="_blank"><img src="/assets/img/ads-{f}.webp" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{e(name)}: {e(big)} {e(unit)}"></a>'
+        for f, w, h in SHOT[ic]) + '</div>'
 
 
 def more(l, value, unit, small='small'):
@@ -61,31 +51,26 @@ def more(l, value, unit, small='small'):
     return f'{n} {s} <span>{e(unit)}</span>' if l == 'hi' else f'{s} {n} <span>{e(unit)}</span>'
 
 
-IG = [10, 10, 67, 33, 118, 27, 4, 60, 22, 14, 103]
-FB = [252, 6, 80, 715, 12, 72, 48, 8, 35, 325, 1447, 38]
-
-
 def campaigns(l, full=False):
     """Five ad accounts. Short cards on the home page, every readable figure on the portfolio page."""
-    u, n, k = UI[l], UI[l]['n'], ART['lines']
+    u, n = UI[l], UI[l]['n']
     dec = lambda s: s.replace('.', ',') if l in 'tr ru es fr de pt it nl id'.split() else s
-    key = lambda *t: '<p class="key">' + ''.join(f'<span class="k{i}">{e(x)}</span>' for i, x in enumerate(t)) + '</p>'
     rows = [
-        ('googleads', 'Google Ads', n['clicks'], u['google_unit'], u['google_text'], line(k['g'], '02/2024', '02/2025'), key(u['k_visits'], u['k_imp']),
+        ('googleads', 'Google Ads', n['clicks'], u['google_unit'], u['google_text'],
          [(n['imp_g'], u['k_imp']), (dec('13.82%'), 'CTR'), (dec('1.08') + ' ' + u['cur'], 'CPC')], 0),
-        ('instagram', 'Instagram', n['buys'], u['ig_unit'], u['ig_text'], bars(IG, full), key(u['k_buy']),
-         [(n['sales'] + ' ' + u['cur'], u['sales_unit']), ('20×', 'ROAS')], 1),
-        ('facebook', 'Facebook', n['reach'], u['fb_unit'], u['fb_text'], bars(FB, full), key(u['k_chat']),
+        ('instagram', 'Instagram', n['sales'] + ' ' + u['cur'], u['sales_unit'], u['ig_text'],
+         [], 1),
+        ('facebook', 'Facebook', n['reach'], u['fb_unit'], u['fb_text'],
          [(n['imp_fb'], u['k_imp']), (n['chats'], u['chat_unit']), (dec('7.13%'), 'CTR')], 1),
-        ('tiktok', 'TikTok', n['imp_tt'], u['imp_unit'], u['tt_text'], line(k['t'][:1], '26/08/2023', '24/09/2023'), key(u['k_spend']),
+        ('tiktok', 'TikTok', n['imp_tt'], u['imp_unit'], u['tt_text'],
          [(n['conv'], u['conv_unit'])], 1),
-        ('snapchat', 'Snapchat', n['imp_sc'], u['imp_unit'], u['sc_text'], line(k['s'], '11/09/2023', '05/12/2023'), key(u['k_spend']),
+        ('snapchat', 'Snapchat', n['imp_sc'], u['imp_unit'], u['sc_text'],
          [(n['vv'], u['vv_unit'])], 1)]
     out = ''
-    for ic, name, big, unit, text, chart, legend, extra, m in rows:
+    for ic, name, big, unit, text, extra, m in rows:
         head = more(l, big, unit) if m else f'<b>{e(big)}</b> <span>{e(unit)}</span>'
         tiles = '<dl class="tiles">' + ''.join(f'<div><dd><bdi>{e(a)}</bdi></dd><dt>{e(b)}</dt></div>' for a, b in extra) + '</dl>' if full and len(extra) > 1 else ''
-        out += f'<article class="card{" wide" if ic == "googleads" else ""}"><h3>{icon(ic)}{name}</h3><p class="big">{head}</p><p class="tx">{e(text)}</p>{shot(ic, name, big, unit)}{tiles}{chart + legend if full else ""}</article>'
+        out += f'<article class="card{" wide" if ic == "googleads" else ""}"><h3>{icon(ic)}{name}</h3><p class="big">{head}</p><p class="tx">{e(text)}</p>{shot(ic, name, big, unit)}{tiles}</article>'
     return f'<div class="cards">{out}</div>'
 
 
@@ -169,7 +154,7 @@ def tabs(l):
 
 def home(l):
     c, u, n = C[l], UI[l], UI[l]['n']
-    stats = ''.join(f'<li>{more(l, n[k], u[t])}</li>' for k, t in (('total', 'imp_unit'), ('reach', 'fb_unit'), ('buys', 'ig_unit'), ('own', 'views')))
+    stats = ''.join(f'<li>{more(l, n[k] + (' ' + u['cur'] if k == 'sales' else ''), u[t])}</li>' for k, t in (('total', 'imp_unit'), ('reach', 'fb_unit'), ('sales', 'sales_unit'), ('own', 'views')))
     two = ''.join(f'<article class="way"><h3>{e(u[t])}</h3><p>{e(d)}</p><p class="go"><a href="{url(l, "cv/")}#{h}">{e(u["cv"])}</a><a href="{url(l, "portfolio/")}#{h}">{e(u["pf"])}</a></p></article>'
                   for t, h, d in (('t1', 'marketing', ' · '.join(c['disc'][:3])), ('t2', 'systems', c['what'][3][0] + ' · ' + c['what'][5][0])))
     body = f'''<section class="hero"><div class="w"><div class="txt"><h1>{e(u['h1'])}</h1><p>{e(u['intro'])}</p>
