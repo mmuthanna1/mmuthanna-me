@@ -3,6 +3,7 @@
 
 CV texts: src/content/*.json (Muhammed's own words). Interface words and figures: src/ui.py.
 """
+import re
 import hashlib, html, json, pathlib, sys, urllib.parse
 R = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(R))
@@ -20,14 +21,12 @@ url = lambda l, p='': ('/' if l == 'en' else f'/{l}/') + p
 hl = lambda l: 'zh-Hans' if l == 'zh' else l
 # His own videos on youtube.com/@mmuthanna0: id and title key. The first one is shown large.
 VIDEOS = [('Zxu7lBqT-nc', 'e5'), ('XCSD-Fz-blc', 'e2'), ('kbcZllsIq4g', 'e3'), ('NWn2UWdgo_8', 'e1'), ('D32S1-5HwQU', 'e4')]
-SHORTS = [('1yCqDTKXIok', 'اكتشاف فني مذهل في محطة القطار'), ('qugJIxHiLCc', 'المدرسة التي كانت تقبل 4 طلاب فقط سنويا'), ('6Hu7_On1EUE', 'كيف تختار ركوة القهوة التركية'),
-          ('5R42pwt63oM', 'اول مرة ارى قرن غزال حقيقي'), ('uc0gIhw0UmY', 'طريقة صوص المنمن التركي'), ('R25g4UvanSg', 'تجربة أغرب بطاطس')]
 # CV: which texts belong to content creation (c) and which to marketing (m). x shows only when nothing is filtered.
 # Which filter shows each part of the CV: c content, m marketing, x only "all". Every text of src/content is shown,
 # open, with nothing shortened or left out (his decision, 28 December 2026).
 WHAT = ['m', 'c', 'c', 'cm', 'm', 'cm']
-JOBS = [(1, 'c', 2017, 2027), (2, 'm', 2021.08, 2025), (0, 'm', 2025, 2027), (3, 'x', 2025, 2027), (4, 'x', 2025, 2026)]
-SKILLS = [(2, 'c'), (0, 'm'), (1, 'm'), (3, 'cm'), (4, 'm'), (5, 'cm'), (6, 'cm')]
+JOBS = [(0, 'm', 2025, 2027), (1, 'c', 2017, 2027), (2, 'm', 2021.08, 2025), (3, 'x', 2025, 2027), (4, 'x', 2025, 2026)]
+SKILLS = [(0, 'm'), (1, 'm'), (2, 'c'), (3, 'cm'), (4, 'm'), (5, 'cm'), (6, 'cm')]
 BRANDS = ['Lamsat Shifae', 'Dukhoon Al Jood', 'Hiyakah', 'Al Kawthar', 'Beauty & Beyond', 'Cloudics']
 BRANDS_AR = ['لمسة شفاء', 'دخون الجود', 'حياكة', 'الكوثر', 'Beauty & Beyond', 'Cloudics']
 
@@ -79,11 +78,8 @@ def videos(l, full=False):
     items = ''.join(f'<li>{more(l, n[a], u["views"])}</li>' for a in ('own', 'v1', 'v2', 'v3')[0 if full else 1:])
     big = ''.join(f'<a data-v="{v}" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">{pic("v-" + v, u[t], "(min-width:860px) 740px, 100vw" if i == 0 else "(min-width:860px) 370px, 60vw")}<span>{e(u[t])}</span></a>'
                   for i, (v, t) in enumerate(VIDEOS if full else VIDEOS[:3]))
-    row = lambda hide: ''.join(
-        f'<a data-v="{v}" href="https://www.youtube.com/shorts/{v}" target="_blank" rel="noopener"{" aria-hidden=true tabindex=-1" if hide else ""}><img src="/assets/img/r-{v}.webp" width="540" height="960" loading="lazy" decoding="async" lang="ar" alt="{"" if hide else e(t)}"></a>' for v, t in SHORTS)
-    shorts = f'<div class="run shorts"><div class="belt">{row(0)}{row(1)}</div></div>'
     return (f'<ul class="nums">{items}</ul><h3 class="yt"><a href="https://www.youtube.com/@mmuthanna0" target="_blank" rel="noopener">{icon("youtube")}<span>YouTube</span></a></h3>'
-            f'<div class="films{" five" if full else ""}">{big}</div>{shorts}')
+            f'<div class="films{" five" if full else ""}">{big}</div>')
 
 
 def brands(l):
@@ -96,10 +92,10 @@ words = lambda s: ' '.join(f'<span class="up" style="animation-delay:{i * 90}ms"
 
 
 def stage(img):
-    """The portrait inside a camera frame, with the platforms he works on moving around it."""
+    """The portrait, with the platforms he works on moving around it."""
     chips = ''.join(f'<i class="chip c{k}">{icon(n)}</i>' for k, n in enumerate(('youtube', 'instagram', 'tiktok', 'googleads', 'snapchat', 'facebook'), 1))
     return (f'<div class="stage"><svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="194"/><circle cx="200" cy="200" r="150"/></svg>'
-            f'<div class="me">{img}</div><div class="cam" aria-hidden="true"><b></b><b></b><b></b><b></b><u></u></div><div aria-hidden="true">{chips}</div></div>')
+            f'<div class="me">{img}</div><div aria-hidden="true">{chips}</div></div>')
 
 
 def langmenu(l, p):
@@ -178,21 +174,25 @@ def shell(l, p, title, desc, body, red=False):
 def tabs(l):
     u = UI[l]
     return '<div class="tabs" role="group" aria-label="%s">' % e(u['two']) + ''.join(
-        f'<a href="#{h}" data-track="{t}">{e(u[k])}</a>' for h, t, k in (('all', '', 'all'), ('content', 'c', 't1'), ('marketing', 'm', 't2'))) + '</div>'
+        f'<a href="#{h}" data-track="{t}">{e(u[k])}</a>' for h, t, k in (('all', '', 'all'), ('marketing', 'm', 't2'), ('content', 'c', 't1'))) + '</div>'
 
 
 def home(l):
     # His decision, 28 December 2026: this landing page is always the front page of the site.
+    # He is a senior digital marketing specialist who also produces content, not someone who films for others:
+    # campaigns and services come before the videos, and the words are his own (role, prop, what).
     c, u, n = C[l], UI[l], UI[l]['n']
+    what = ''.join(f'<article><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in c['what'])
     stats = ''.join(f'<li>{more(l, n[k] + (' ' + u['cur'] if k == 'sales' else ''), u[t])}</li>' for k, t in (('total', 'imp_unit'), ('reach', 'fb_unit'), ('sales', 'sales_unit'), ('own', 'views')))
-    body = f'''<section class="hero"><div class="w"><div class="txt"><h1>{words(u['h1'])}</h1><p>{e(u['intro'])}</p>
+    body = f'''<section class="hero"><div class="w"><div class="txt"><h1>{words(u['h1'])}</h1><p class="role">{e(c['role'])}</p><p>{e(c['prop'])}</p>
 <div class="act">{wa(l, text=u['cta'])}<a class="lnk" href="#campaigns">{e(u['campaigns'])}</a></div></div>
 {stage(f'<img src="/assets/img/portrait-1100.webp" srcset="/assets/img/portrait-560.webp 560w, /assets/img/portrait-1100.webp 1100w" sizes="(min-width:860px) 560px, 96vw" width="1100" height="1100" alt="{e(c["photo_alt"])}" fetchpriority="high">')}</div></section>
 <section class="stats"><ul class="w">{stats}</ul></section>
 <section id="campaigns"><div class="w"><h2>{e(u['campaigns'])}</h2>{campaigns(l)}</div></section>
-<section id="content"><div class="w"><h2>{e(u['videos'])}</h2>{videos(l)}<p class="after"><a class="lnk" href="{url(l, 'portfolio/')}">{e(u['pf'])}</a><a class="lnk" href="{url(l, 'cv/')}">{e(u['cv'])}</a></p></div></section>
+<section class="white"><div class="w"><h2>{e(c['heads'][0])}</h2><div class="cols">{what}</div></div></section>
+<section id="content"><div class="w"><h2>{e(u['t1'])}</h2>{videos(l)}<p class="after"><a class="lnk" href="{url(l, 'portfolio/')}">{e(u['pf'])}</a><a class="lnk" href="{url(l, 'cv/')}">{e(u['cv'])}</a></p></div></section>
 <section><div class="w"><h2>{e(u['brands'])}</h2>{brands(l)}</div></section>'''
-    shell(l, '', f'{c["name"]} | {u["h1"]}', u['intro'], body, True)
+    shell(l, '', f'{c["name"]} | {u["h1"]}', c['desc'], body, True)
 
 
 def cv(l):
@@ -206,7 +206,7 @@ def cv(l):
         jobs += (f'<article class="job" data-t="{t}"><div class="span"><i style="inset-inline-start:{(a - 2017) * 10:.4g}%;width:{(b - a) * 10:.4g}%"></i></div>'
                  f'<div class="who"><p class="when">{e(j["when"])}</p><h3>{e(j["role"])}</h3><p class="org">{e(j["org"])}</p></div><ul>{"".join(f"<li>{e(x)}</li>" for x in j["items"])}</ul></article>')
     years = ''.join(f'<span style="inset-inline-start:{(y - 2017) * 10}%">{y}</span>' for y in (2017, 2020, 2023, 2026))
-    skills = ''.join(f'<article class="skill" data-t="{t}"><h3>{e(c["skills"][i][0])}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in c['skills'][i][1].split(' · ')) + '</ul></article>' for i, t in SKILLS)
+    skills = ''.join(f'<article class="skill" data-t="{t}"><h3>{e(c["skills"][i][0])}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in re.split(r'\s*·\s*', c['skills'][i][1])) + '</ul></article>' for i, t in SKILLS)
     certs = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in c['certs'])
     d = c['degree']
     body = f'''<section class="hero top"><div class="w"><div class="txt"><h1>{e(c['h1'])}</h1><p class="role">{e(c['role'])}</p><p class="tag">{e(c['tag'])}</p><p>{e(c['prop'])}</p><p class="disc">{e(' · '.join(c['disc']))}</p><dl class="facts">{facts}</dl>
@@ -224,10 +224,10 @@ def portfolio(l):
     c, u = C[l], UI[l]
     body = f'''<section class="hero top plain"><div class="w"><div class="txt"><h1>{e(u['pf'])}</h1></div></div></section>
 <div class="track"><div class="w">{tabs(l)}</div></div>
-<div data-t="c"><section><div class="w"><h2>{e(u['videos'])}</h2>{videos(l, True)}</div></section></div>
 <div data-t="m"><section class="white"><div class="w"><h2>{e(u['campaigns'])}</h2>{campaigns(l, True)}</div></section></div>
+<div data-t="c"><section><div class="w"><h2>{e(u['t1'])}</h2>{videos(l, True)}</div></section></div>
 <div data-t="cm"><section><div class="w"><h2>{e(u['brands'])}</h2>{brands(l)}</div></section></div>'''
-    shell(l, 'portfolio/', f'{u["pf"]} | {c["name"]}', u['intro'], body, True)
+    shell(l, 'portfolio/', f'{u["pf"]} | {c["name"]}', c['desc'], body, True)
 
 
 def extras():
