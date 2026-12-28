@@ -9,3 +9,4 @@ Home page, CV and portfolio in 16 languages. Static, served by GitHub Pages.
 - `/cv/#content`, `/cv/#marketing`, `/portfolio/#content`, `/portfolio/#marketing` open one line of work only.
 
 - The CV shows every text of `src/content/*.json`, open and in full. Never shorten it or leave anything out.
+- UGC is not his field: never write it on the site.
