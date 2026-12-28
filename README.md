@@ -7,3 +7,5 @@ Home page, CV and portfolio in 16 languages. Static, served by GitHub Pages.
 - `node src/og.js` redraws the share images.
 - The landing page is always the front page. The site is about content creation and marketing.
 - `/cv/#content`, `/cv/#marketing`, `/portfolio/#content`, `/portfolio/#marketing` open one line of work only.
+
+- The CV shows every text of `src/content/*.json`, open and in full. Never shorten it or leave anything out.

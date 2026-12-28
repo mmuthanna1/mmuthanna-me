@@ -96,9 +96,9 @@ footer{padding-block:20px 96px;font-size:15px;color:var(--soft);display:flex;gap
 .span{height:12px;border-radius:9px;background:#ece4da;position:relative;margin-bottom:16px}.span i{position:absolute;inset-block:0;border-radius:9px;background:var(--red)}[data-t=m] .span i{background:var(--sand)}[data-t=x] .span i{background:#a79c93}
 .job h3{font-size:23px}.job .when{color:var(--red);font-weight:800;font-size:16px}.job .org{color:var(--soft);font-size:16px}
 .job ul{display:grid;gap:10px}.job li{padding-inline-start:20px;position:relative}.job li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:7px;height:7px;border-radius:50%;background:var(--red)}
-.rest ul{margin-top:10px}.rest summary{cursor:pointer;color:var(--red);font-weight:800;padding:10px 0;width:fit-content}.rest[open] summary{display:none}
-.cols{display:grid;gap:44px 60px}.col>h3{font-size:clamp(24px,2.6vw,32px);color:var(--red);margin-bottom:14px}.col article+article{margin-top:22px}h4{font-size:19px;font-weight:800;line-height:1.6}.col p{color:var(--soft)}
-.skill{border-top:1px solid var(--line);padding-block:6px}.skill summary{cursor:pointer;font-weight:800;font-size:19px;padding:12px 0}.skill summary::marker{color:var(--red)}.skill p{color:var(--soft);padding-bottom:16px;max-width:60em}
+.cols{display:grid;gap:30px 60px}.cols h3{font-size:22px;color:var(--red);line-height:1.6}.cols p{color:var(--soft)}
+.skills{display:grid;gap:34px}.skill h3{font-size:20px;line-height:1.6;margin-bottom:12px}.skill ul{display:flex;flex-wrap:wrap;gap:8px}.skill li{padding:5px 14px;border:1px solid var(--line);background:#fff;border-radius:18px;font-size:16px;line-height:1.7}
+.hero .tag{font-weight:800}.hero .disc{margin-bottom:22px;font-weight:700}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}.tools li{padding:4px 14px;background:var(--red);color:#fff;border-radius:99px;font-size:15px;line-height:1.7}
 
 @media(max-width:859px){.films a:not(:first-child)::after{width:24px;height:24px;background-size:9px;top:8px;inset-inline-end:8px}.films a:not(:first-child) span{font-size:13px;padding:30px 10px 8px}}
@@ -111,7 +111,7 @@ footer{padding-block:20px 96px;font-size:15px;color:var(--soft);display:flex;gap
 .track{top:var(--bar,68px)}
 .cols,.certs{grid-template-columns:1fr 1fr}.films{grid-template-columns:repeat(3,1fr)}.films a:first-child{grid-column:1/3;grid-row:1/3}.films.five{grid-template-columns:repeat(4,1fr)}.nums b{font-size:46px}
 .rows{grid-template-columns:1fr;gap:0}.rows .card{grid-template-columns:320px 1fr;gap:4px 60px;padding:44px 0}.rows .shots{grid-row:1/4;grid-column:2;grid-template-columns:1fr;padding:0}.rows .card h3{align-self:end}.rows .big b{font-size:54px}
-.top .w{grid-template-columns:1fr 400px}.top.plain .w{grid-template-columns:1fr}.top .stage{width:400px}.chip{width:60px;height:60px}.chip .ic{width:30px;height:30px}.top .facts{grid-template-columns:repeat(3,auto);justify-content:start;gap:40px}
+.top .w{grid-template-columns:1fr 400px}.top.plain .w{grid-template-columns:1fr}.top .stage{width:400px}.chip{width:60px;height:60px}.chip .ic{width:30px;height:30px}.top .facts{grid-template-columns:repeat(4,auto);justify-content:start;gap:40px}
 .job{grid-template-columns:320px 1fr;gap:0 60px}.span{grid-column:1/-1}footer{padding-block:28px}}
 
 /* Motion. Nothing is hidden without JavaScript, and nothing moves for visitors who asked for less motion. */
@@ -140,8 +140,8 @@ main{overflow-x:clip}
 @keyframes belt{to{transform:translateX(-50%)}}@keyframes belt-rtl{to{transform:translateX(50%)}}@keyframes nudge{0%,86%,100%{transform:none}90%{transform:rotate(-2deg) scale(1.03)}94%{transform:rotate(2deg) scale(1.03)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{@page{margin:11mm}*{animation:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}html,body{font-size:10.5px;background:#fff}
-.bar,.track,.end,.float,.noprint,.act,.skip,.rest summary{display:none!important}.w{width:100%}section{padding-block:8px;border:0!important}body{line-height:1.5}h2{font-size:16px;margin-bottom:4px;break-after:avoid}h4,.skill summary,.job h3,.degree h3{font-size:12.5px}
-.hero.top{border-radius:10px;padding:0 18px}.top .w{grid-template-columns:1fr 110px;align-items:end;gap:20px}.top .txt{padding-block:14px}.top .stage{width:110px;margin:0}.ring,.cam,.chip,.read{display:none!important}.js .rise,.js .job .span i{opacity:1!important;transform:none!important}.hero h1{font-size:28px}.hero .role{font-size:14px;margin:2px 0 8px}.facts{grid-template-columns:repeat(3,auto);justify-content:start;gap:26px;margin:0}.facts dt,.job .when,.job .org,.certs span,.years,.tools li{font-size:10px}
-.years{height:15px}.span{grid-column:1/-1;height:6px;margin-bottom:4px}.job{grid-template-columns:150px 1fr;gap:2px 18px;padding-bottom:8px;break-inside:avoid}.job ul,.rest ul{gap:2px;margin-top:2px}.job li{padding-inline-start:10px}.job li::before{width:4px;height:4px}
-.cols{grid-template-columns:1fr 1fr;gap:20px}.col>h3{font-size:14px;margin:0 0 4px}.col article+article{margin-top:6px}.skill{padding:0;break-inside:avoid}.skill summary{padding:5px 0 0}.skill p{padding-bottom:5px;max-width:none}.tools{display:none}
+.bar,.track,.end,.float,.noprint,.act,.skip{display:none!important}.w{width:100%}section{padding-block:8px;border:0!important}body{line-height:1.5}h2{font-size:16px;margin-bottom:4px;break-after:avoid}h4,.skill h3,.cols h3,.job h3,.degree h3{font-size:12.5px}
+.hero.top{border-radius:10px;padding:0 18px}.top .w{grid-template-columns:1fr 110px;align-items:end;gap:20px}.top .txt{padding-block:14px}.top .stage{width:110px;margin:0}.ring,.cam,.chip,.read{display:none!important}.js .rise,.js .job .span i{opacity:1!important;transform:none!important}.hero h1{font-size:28px}.hero .role{font-size:14px;margin:2px 0 8px}.facts{grid-template-columns:repeat(4,auto);justify-content:start;gap:26px;margin:0}.facts dt,.job .when,.job .org,.certs span,.years,.tools li{font-size:10px}
+.years{height:15px}.span{grid-column:1/-1;height:6px;margin-bottom:4px}.job{grid-template-columns:150px 1fr;gap:2px 18px;padding-bottom:8px;break-inside:avoid}.job ul{gap:2px;margin-top:2px}.job li{padding-inline-start:10px}.job li::before{width:4px;height:4px}
+.cols{grid-template-columns:1fr 1fr;gap:20px}.hero .disc{margin-bottom:8px}.skills{gap:5px}.skill{break-inside:avoid}.skill h3{margin:0}.skill ul{gap:0 9px}.skill li{padding:0;border:0;background:none;font-size:10px;line-height:1.5}.tools{display:none}
 .degree{padding:8px 12px}.certs{grid-template-columns:1fr 1fr;margin-top:4px}.certs li{padding:4px 0;break-inside:avoid}footer{padding:6px 0;font-size:10px}}
