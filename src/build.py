@@ -51,26 +51,18 @@ def more(l, value, unit, small='small'):
     return f'{n} {s} <span>{e(unit)}</span>' if l == 'hi' else f'{s} {n} <span>{e(unit)}</span>'
 
 
-def campaigns(l, full=False):
-    """Five ad accounts. Short cards on the home page, every readable figure on the portfolio page."""
+def campaigns(l):
+    """Five ad accounts: one round figure for each, with the screenshots."""
     u, n = UI[l], UI[l]['n']
-    dec = lambda s: s.replace('.', ',') if l in 'tr ru es fr de pt it nl id'.split() else s
-    rows = [
-        ('googleads', 'Google Ads', n['clicks'], u['google_unit'], u['google_text'],
-         [(n['imp_g'], u['k_imp']), (dec('13.82%'), 'CTR'), (dec('1.08') + ' ' + u['cur'], 'CPC')], 0),
-        ('instagram', 'Instagram', n['sales'] + ' ' + u['cur'], u['sales_unit'], u['ig_text'],
-         [], 1),
-        ('facebook', 'Facebook', n['reach'], u['fb_unit'], u['fb_text'],
-         [(n['imp_fb'], u['k_imp']), (n['chats'], u['chat_unit']), (dec('7.13%'), 'CTR')], 1),
-        ('tiktok', 'TikTok', n['imp_tt'], u['imp_unit'], u['tt_text'],
-         [(n['conv'], u['conv_unit'])], 1),
-        ('snapchat', 'Snapchat', n['imp_sc'], u['imp_unit'], u['sc_text'],
-         [(n['vv'], u['vv_unit'])], 1)]
+    rows = [('googleads', 'Google Ads', n['clicks'], u['google_unit'], u['google_text']),
+            ('instagram', 'Instagram', n['sales'] + ' ' + u['cur'], u['sales_unit'], u['ig_text']),
+            ('facebook', 'Facebook', n['reach'], u['fb_unit'], u['fb_text']),
+            ('tiktok', 'TikTok', n['imp_tt'], u['imp_unit'], u['tt_text']),
+            ('snapchat', 'Snapchat', n['imp_sc'], u['imp_unit'], u['sc_text'])]
     out = ''
-    for ic, name, big, unit, text, extra, m in rows:
-        head = more(l, big, unit) if m else f'<b>{e(big)}</b> <span>{e(unit)}</span>'
-        tiles = '<dl class="tiles">' + ''.join(f'<div><dd><bdi>{e(a)}</bdi></dd><dt>{e(b)}</dt></div>' for a, b in extra) + '</dl>' if full and len(extra) > 1 else ''
-        out += f'<article class="card{" wide" if ic == "googleads" else ""}"><h3>{icon(ic)}{name}</h3><p class="big">{head}</p><p class="tx">{e(text)}</p>{shot(ic, name, big, unit)}{tiles}</article>'
+    for ic, name, big, unit, text in rows:
+        tx = f'<p class="tx">{e(text)}</p>' if text else ''
+        out += f'<article class="card{" wide" if ic == "googleads" else ""}"><h3>{icon(ic)}{name}</h3><p class="big">{more(l, big, unit)}</p>{tx}{shot(ic, name, big, unit)}</article>'
     return f'<div class="cards">{out}</div>'
 
 
@@ -197,7 +189,7 @@ def portfolio(l):
     sys_ = ''.join(f'<article><h3>{e(c["what"][i][0])}</h3><p>{e(c["what"][i][1])}</p></article>' for i in (3, 5))
     body = f'''<section class="intro small"><div class="w"><div><h1>{e(u['pf'])}</h1></div></div></section>
 <div class="track"><div class="w">{tabs(l)}</div></div>
-<div data-t="m"><section><div class="w"><p class="line">{e(u['t1'])}</p><h2>{e(u['campaigns'])}</h2>{campaigns(l, True)}</div></section>
+<div data-t="m"><section><div class="w"><p class="line">{e(u['t1'])}</p><h2>{e(u['campaigns'])}</h2>{campaigns(l)}</div></section>
 <section><div class="w"><h2>{e(u['videos'])}</h2>{videos(l)}</div></section>
 <section><div class="w"><h2>{e(u['brands'])}</h2>{brands(l)}</div></section></div>
 <div data-t="s"><section><div class="w"><p class="line">{e(u['t2'])}</p><h2>{e(c['what'][3][0])}</h2><ol class="steps">{steps}</ol><div class="what two">{sys_}</div></div></section></div>'''

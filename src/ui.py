@@ -2,6 +2,8 @@
 
 The CV texts are not here: they are in src/content/*.json, word for word as Muhammed wrote them.
 """
+import re
+
 KEYS = ('h1 intro cta campaigns more_than google_unit google_text ig_unit ig_text fb_unit fb_text '
         'imp_unit tt_text sc_text k_visits k_imp k_buy k_chat k_spend _shot two t1 t2 all cv pf home '
         'videos views v1 v2 v3 e1 e2 e3 brands end_text wa msg pdf close').split()
@@ -126,7 +128,7 @@ UI = {l: dict(zip(KEYS, t), n=n) for l, (n, t) in UI.items()}
 
 # ---------------------------------------------------------------- figures
 # Read from the ad account screenshots and checked by arithmetic (27 to 28 December 2026).
-FIG = dict(total=6_600_000, reach=1_900_000, imp_fb=5_000_000, chats=3000, clicks=34_700, imp_g=331_000, buys=460,
+FIG = dict(total=6_000_000, reach=1_900_000, imp_fb=5_000_000, chats=3000, clicks=30_000, imp_g=331_000, buys=460,
            sales=20_000, imp_tt=290_000, conv=1290, imp_sc=1_000_000, vv=95_800, v1=300_000, v2=90_000, v3=20_000,
            own=1_000_000, month=457_000, reel=192_000)
 _F = {'en': ('K', 'M', '.'), 'ar': (' ألف', ' مليون', '.'), 'tr': (' bin', ' milyon', ','), 'ru': (' тыс.', ' млн', ','),
@@ -168,7 +170,7 @@ _T2 = {
 for _l, _u in UI.items():
     assert len(_T2[_l]) == len(_K2), _l
     _u['n'] = {k: num(_l, v) for k, v in FIG.items()}
-    _u.update({k: t.format(**_u['n']).replace('..', '.') for k, t in zip(_K2, _T2[_l]) if k != 'ig_text'})  # his decision, 28 December 2026: Instagram shows only sales, more than 20 thousand riyals
-UI['ja']['google_unit'] = '件の Google 検索からの訪問'
-UI['ko']['google_unit'] = '회의 Google 검색 방문'
+    _u.update({k: t.format(**_u['n']).replace('..', '.') for k, t in zip(_K2, _T2[_l]) if k in ('own_text', 'sales_unit', 'cur')})
+    _u['own_text'] = re.match(r'[^.。।]+[.。।]', _u['own_text'])[0]
+    _u['fb_text'] = _u['tt_text'] = ''  # his decision, 28 December 2026: one round figure for each account, nothing after it
 UI['ja']['views'], UI['ko']['views'] = '回以上の再生', '회 이상 조회'
