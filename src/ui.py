@@ -170,3 +170,25 @@ for _l, _u in UI.items():
     _u['n'] = {k: num(_l, v) for k, v in FIG.items()}
     _u['sales_unit'], _u['cur'] = _T2[_l]
 UI['ja']['views'], UI['ko']['views'] = '回以上の再生', '회 이상 조회'
+
+# His decision, 28 December 2026: the site is about content creation and marketing, in that order.
+_T3 = {
+'en': ('Content creation and marketing', 'Content creation', 'Marketing', 'I film your videos and run your ads on Google, Instagram, Facebook, TikTok and Snapchat.', 'To Ankara by high-speed train', 'How Turkish simit is made'),
+'ar': ('صناعة محتوى وتسويق', 'صناعة المحتوى', 'التسويق', 'أصور فيديوهاتك، وأدير إعلاناتك على قوقل وإنستقرام وفيسبوك وتيك توك وسناب شات.', 'إلى أنقرة بالقطار السريع', 'طريقة السميت التركي'),
+'tr': ('İçerik üretimi ve pazarlama', 'İçerik üretimi', 'Pazarlama', 'Videolarınızı çekiyor, Google, Instagram, Facebook, TikTok ve Snapchat reklamlarınızı yönetiyorum.', 'Hızlı trenle Ankara’ya', 'Türk simidi nasıl yapılır'),
+'ru': ('Создание контента и маркетинг', 'Создание контента', 'Маркетинг', 'Снимаю ваши видео и веду рекламу в Google, Instagram, Facebook, TikTok и Snapchat.', 'В Анкару на скоростном поезде', 'Как делают турецкий симит'),
+'es': ('Creación de contenido y marketing', 'Creación de contenido', 'Marketing', 'Grabo tus vídeos y gestiono tus anuncios en Google, Instagram, Facebook, TikTok y Snapchat.', 'A Ankara en tren de alta velocidad', 'Cómo se hace el simit turco'),
+'fr': ('Création de contenu et marketing', 'Création de contenu', 'Marketing', 'Je filme vos vidéos et je gère vos publicités sur Google, Instagram, Facebook, TikTok et Snapchat.', 'À Ankara en train à grande vitesse', 'Comment on fait le simit turc'),
+'zh': ('内容创作与营销', '内容创作', '营销', '我为您拍摄视频，并在 Google、Instagram、Facebook、TikTok 和 Snapchat 上投放广告。', '乘高铁去安卡拉', '土耳其芝麻圈的做法'),
+'ja': ('コンテンツ制作とマーケティング', 'コンテンツ制作', 'マーケティング', '動画を撮影し、Google、Instagram、Facebook、TikTok、Snapchat の広告を運用します。', '高速鉄道でアンカラへ', 'トルコのシミットの作り方'),
+'de': ('Content-Erstellung und Marketing', 'Content-Erstellung', 'Marketing', 'Ich drehe Ihre Videos und betreue Ihre Anzeigen auf Google, Instagram, Facebook, TikTok und Snapchat.', 'Mit dem Schnellzug nach Ankara', 'So wird türkischer Simit gemacht'),
+'pt': ('Criação de conteúdo e marketing', 'Criação de conteúdo', 'Marketing', 'Filmo os seus vídeos e faço a gestão dos seus anúncios no Google, Instagram, Facebook, TikTok e Snapchat.', 'A Ancara no comboio de alta velocidade', 'Como se faz o simit turco'),
+'it': ('Creazione di contenuti e marketing', 'Creazione di contenuti', 'Marketing', 'Giro i tuoi video e gestisco i tuoi annunci su Google, Instagram, Facebook, TikTok e Snapchat.', 'Ad Ankara con il treno ad alta velocità', 'Come si fa il simit turco'),
+'nl': ('Contentcreatie en marketing', 'Contentcreatie', 'Marketing', 'Ik film je video’s en beheer je advertenties op Google, Instagram, Facebook, TikTok en Snapchat.', 'Met de hogesnelheidstrein naar Ankara', 'Hoe Turkse simit wordt gemaakt'),
+'id': ('Pembuatan konten dan pemasaran', 'Pembuatan konten', 'Pemasaran', 'Saya merekam video Anda dan mengelola iklan Anda di Google, Instagram, Facebook, TikTok, dan Snapchat.', 'Ke Ankara dengan kereta cepat', 'Cara membuat simit Turki'),
+'ko': ('콘텐츠 제작과 마케팅', '콘텐츠 제작', '마케팅', '영상을 촬영하고 Google, Instagram, Facebook, TikTok, Snapchat 광고를 운영합니다.', '고속열차로 앙카라까지', '튀르키예 시미트 만드는 법'),
+'hi': ('कंटेंट निर्माण और मार्केटिंग', 'कंटेंट निर्माण', 'मार्केटिंग', 'मैं आपके वीडियो शूट करता हूँ और Google, Instagram, Facebook, TikTok और Snapchat पर आपके विज्ञापन चलाता हूँ।', 'हाई-स्पीड ट्रेन से अंकारा', 'तुर्की सिमित कैसे बनता है'),
+'fa': ('تولید محتوا و بازاریابی', 'تولید محتوا', 'بازاریابی', 'ویدیوهای شما را می\u200cسازم و تبلیغات شما را در گوگل، اینستاگرام، فیسبوک، تیک\u200cتاک و اسنپ\u200cچت مدیریت می\u200cکنم.', 'به آنکارا با قطار سریع\u200cالسیر', 'طرز تهیه سیمیت ترکی'),
+}
+for _l, _u in UI.items():
+    _u.update(zip('h1 t1 t2 intro e4 e5'.split(), _T3[_l]))

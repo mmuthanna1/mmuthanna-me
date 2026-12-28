@@ -18,8 +18,15 @@ icon = lambda n: f'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path 
 PAGES = ('', 'cv/', 'portfolio/')
 url = lambda l, p='': ('/' if l == 'en' else f'/{l}/') + p
 hl = lambda l: 'zh-Hans' if l == 'zh' else l
-# Which line of work each CV entry belongs to: m marketing and content, s systems and automation
-WHAT, JOBS, SKILLS, CERTS = 'm m m s ms s'.split(), 'ms m m s s'.split(), 'm m m s ms s ms'.split(), 'm s s s s s'.split()
+# His own videos on youtube.com/@mmuthanna0: id and title key. The first one is shown large.
+VIDEOS = [('Zxu7lBqT-nc', 'e5'), ('XCSD-Fz-blc', 'e2'), ('kbcZllsIq4g', 'e3'), ('NWn2UWdgo_8', 'e1'), ('D32S1-5HwQU', 'e4')]
+SHORTS = [('1yCqDTKXIok', 'اكتشاف فني مذهل في محطة القطار'), ('qugJIxHiLCc', 'المدرسة التي كانت تقبل 4 طلاب فقط سنويا'), ('6Hu7_On1EUE', 'كيف تختار ركوة القهوة التركية'),
+          ('5R42pwt63oM', 'اول مرة ارى قرن غزال حقيقي'), ('uc0gIhw0UmY', 'طريقة صوص المنمن التركي'), ('R25g4UvanSg', 'تجربة أغرب بطاطس')]
+# CV: which texts belong to content creation (c) and which to marketing (m). x shows only when nothing is filtered.
+WHAT = [('c', 't1', (1, 2)), ('m', 't2', (0, 4))]
+JOBS = [(1, 'c', 2017, 2027, None), (2, 'm', 2021.08, 2025, None), (0, 'm', 2025, 2027, (0, 5, 7, 6, 1, 2, 3, 4)), (3, 'x', 2025, 2027, None), (4, 'x', 2025, 2026, None)]
+SKILLS = [(2, 'c', 1), (0, 'm', 0), (1, 'm', 0), (4, 'm', 0), (3, 'cm', 0), (5, 'x', 0)]
+TOOLS = ['Premiere Pro', 'CapCut', 'Illustrator', 'YouTube Studio', 'Midjourney', 'Runway', 'ElevenLabs', 'UGC', 'Meta Ads', 'Google Ads', 'GA4', 'GTM', 'Looker Studio', 'SEO', 'CRO']
 BRANDS = ['Lamsat Shifae', 'Dukhoon Al Jood', 'Hiyakah', 'Al Kawthar', 'Beauty & Beyond', 'Cloudics']
 BRANDS_AR = ['لمسة شفاء', 'دخون الجود', 'حياكة', 'الكوثر', 'Beauty & Beyond', 'Cloudics']
 
@@ -51,7 +58,7 @@ def more(l, value, unit, small='small'):
     return f'{n} {s} <span>{e(unit)}</span>' if l == 'hi' else f'{s} {n} <span>{e(unit)}</span>'
 
 
-def campaigns(l):
+def campaigns(l, rows_=False):
     """Five ad accounts: one round figure for each, with the screenshots."""
     u, n = UI[l], UI[l]['n']
     rows = [('googleads', 'Google Ads', n['clicks'], u['google_unit']),
@@ -62,19 +69,36 @@ def campaigns(l):
     out = ''
     for ic, name, big, unit in rows:
         out += f'<article class="card{" wide" if ic == "googleads" else ""}"><h3>{icon(ic)}{name}</h3><p class="big">{more(l, big, unit)}</p>{shot(ic, name, big, unit)}</article>'
-    return f'<div class="cards">{out}</div>'
+    return f'<div class="cards{" rows" if rows_ else ""}">{out}</div>'
 
 
-def videos(l, own=False):
+def videos(l, full=False):
+    """His own videos. Every cover opens its own video."""
     u, n = UI[l], UI[l]['n']
-    items = ''.join(f'<li>{more(l, n[a], u["views"])}</li>' for a in (('own',) if own else ()) + ('v1', 'v2', 'v3'))
-    eps = ''.join(f'<a href="https://www.youtube.com/@mmuthanna0" target="_blank" rel="noopener">{pic(p, u[t], "(min-width:860px) 350px, 92vw")}<span>{e(u[t])}</span></a>'
-                  for p, t in (('s2', 'e1'), ('s1', 'e2'), ('s3', 'e3')))
-    return f'<ul class="nums">{items}</ul><div class="eps">{eps}</div>'
+    items = ''.join(f'<li>{more(l, n[a], u["views"])}</li>' for a in ('own', 'v1', 'v2', 'v3')[0 if full else 1:])
+    big = ''.join(f'<a data-v="{v}" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener">{pic("v-" + v, u[t], "(min-width:860px) 740px, 100vw" if i == 0 else "(min-width:860px) 370px, 60vw")}<span>{e(u[t])}</span></a>'
+                  for i, (v, t) in enumerate(VIDEOS if full else VIDEOS[:3]))
+    row = lambda hide: ''.join(
+        f'<a data-v="{v}" href="https://www.youtube.com/shorts/{v}" target="_blank" rel="noopener"{" aria-hidden=true tabindex=-1" if hide else ""}><img src="/assets/img/r-{v}.webp" width="540" height="960" loading="lazy" decoding="async" lang="ar" alt="{"" if hide else e(t)}"></a>' for v, t in SHORTS)
+    shorts = f'<div class="run shorts"><div class="belt">{row(0)}{row(1)}</div></div>'
+    return (f'<ul class="nums">{items}</ul><h3 class="yt"><a href="https://www.youtube.com/@mmuthanna0" target="_blank" rel="noopener">{icon("youtube")}<span>YouTube</span></a></h3>'
+            f'<div class="films{" five" if full else ""}">{big}</div>{shorts}')
 
 
 def brands(l):
-    return '<ul class="brands">' + ''.join(f'<li>{e(b)}</li>' for b in (BRANDS_AR if l in ('ar', 'fa') else BRANDS)) + '</ul>'
+    """His brands as a moving band of names. The second set only fills the loop."""
+    b = ''.join(f'<li>{e(x)}</li>' for x in (BRANDS_AR if l in ('ar', 'fa') else BRANDS))
+    return f'<div class="run brands"><div class="belt"><ul>{b}</ul><ul aria-hidden="true">{b}</ul></div></div>'
+
+
+words = lambda s: ' '.join(f'<span class="up" style="animation-delay:{i * 90}ms">{e(w)}</span>' for i, w in enumerate(s.split(' ')))
+
+
+def stage(img):
+    """The portrait inside a camera frame, with the platforms he works on moving around it."""
+    chips = ''.join(f'<i class="chip c{k}">{icon(n)}</i>' for k, n in enumerate(('youtube', 'instagram', 'tiktok', 'googleads', 'snapchat', 'facebook'), 1))
+    return (f'<div class="stage"><svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="194"/><circle cx="200" cy="200" r="150"/></svg>'
+            f'<div class="me">{img}</div><div class="cam" aria-hidden="true"><b></b><b></b><b></b><b></b><u></u></div><div aria-hidden="true">{chips}</div></div>')
 
 
 def langmenu(l, p):
@@ -82,12 +106,22 @@ def langmenu(l, p):
         f'<a href="{url(x, p)}" hreflang="{hl(x)}" lang="{x}" dir="{C[x]["dir"]}" data-lang="{x}"{" aria-current=true" if x == l else ""}>{C[x]["langname"]}</a>' for x in LANGS) + '</div></details>')
 
 
+def social(l, qr=False):
+    """All his accounts, on every page."""
+    c = C[l]
+    soc = ''.join(f'<a href="{h}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg><span>{e(s[0])}</span>'
+                  + (f'<small>{e(s[1])}</small>' if len(s) > 2 else '') + '</a>' for h, _, d, s in c['soc'])
+    code = f'''<details class="qr"><summary>{e(c['qr'])}</summary><img src="/assets/qr.svg" width="200" height="200" loading="lazy" alt="{e(c['qr_alt'])}"></details>''' if qr else ''
+    return f'''<section class="noprint" id="social"><div class="w"><h2>{e(c['social'])}</h2><div class="soc">{soc}</div><p class="mail"><a href="mailto:{MAIL}">{MAIL}</a><button class="lnk" type="button" data-copy="{MAIL}" data-done="{e(c['copied'])}">{e(c['copy'])}</button></p>
+{code}</div></section>'''
+
+
 def shell(l, p, title, desc, body, red=False):
     c, u = C[l], UI[l]
     nav = ''.join(f'<a href="{url(l, q)}"{" aria-current=page" if q == p else ""}>{e(u[k])}</a>' for q, k in zip(PAGES, ('home', 'cv', 'pf')))
     alt = ''.join(f'<link rel="alternate" hreflang="{hl(x)}" href="{SITE}{url(x, p)}">\n' for x in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{url("en", p)}">'
     ld = {'@context': 'https://schema.org', '@type': 'ProfilePage', 'inLanguage': hl(l), 'dateModified': UPDATED, 'url': SITE + url(l, p), 'mainEntity': {
-        '@type': 'Person', 'name': c['name'], 'alternateName': ['Muhammed Müsenna', 'محمد مثنى'], 'jobTitle': c['role'], 'url': SITE + '/', 'image': SITE + '/assets/img/portrait-1100.webp',
+        '@type': 'Person', 'name': c['name'], 'alternateName': ['Muhammed Müsenna', 'محمد مثنى'], 'jobTitle': UI[l]['h1'], 'url': SITE + '/', 'image': SITE + '/assets/img/portrait-1100.webp',
         'email': MAIL, 'address': {'@type': 'PostalAddress', 'addressLocality': 'Istanbul', 'addressCountry': 'TR'}, 'knowsLanguage': ['ar', 'tr', 'en'], 'sameAs': [s[0] for s in c['soc']]}}
     # First visit to the bare address: open the visitor's own language. A choice from the menu is always kept.
     pick = ('<script>try{var s=localStorage.lang,L=%s;if(!s){s=(navigator.languages||[navigator.language]).map(function(x){return x.slice(0,2).toLowerCase()}).find(function(x){return L.indexOf(x)>-1})}'
@@ -99,6 +133,7 @@ def shell(l, p, title, desc, body, red=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className='js'</script>
 {pick}<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{url(l, p)}">
@@ -118,11 +153,13 @@ def shell(l, p, title, desc, body, red=False):
 {pre}<link rel="stylesheet" href="{ver('site.css')}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace('</', '<\\/')}</script>
 </head>
-<body class="{'home' if red else 'inner'}">
+<body class="{'home' if red else 'inner'}" data-close="{e(u['close'])}">
+<div class="read" aria-hidden="true"></div>
 <a class="skip" href="#main">{e(c['skip'])}</a>
 <header class="bar"><div class="w"><a class="brand" href="{url(l)}">{e(c['name'])}</a><nav aria-label="{e(c['navlabel'])}">{nav}</nav>{langmenu(l, p)}</div></header>
 <main id="main">
 {body}
+{social(l, p == 'cv/')}
 <section class="end" id="contact"><div class="w"><h2>{e(c['nav'][4] if p == 'cv/' else u['cta'])}</h2><p>{MAIL if p == 'cv/' else e(u['end_text'])}</p>{wa(l)}</div></section>
 </main>
 <footer class="w"><span>{e(c['name'])}</span><a href="mailto:{MAIL}">{MAIL}</a><a dir="ltr" href="tel:+{PHONE}">+90 551 840 98 61</a><a href="{c['soc'][0][0]}" target="_blank" rel="noopener">LinkedIn</a></footer>
@@ -140,59 +177,59 @@ def shell(l, p, title, desc, body, red=False):
 def tabs(l):
     u = UI[l]
     return '<div class="tabs" role="group" aria-label="%s">' % e(u['two']) + ''.join(
-        f'<a href="#{h}" data-track="{t}">{e(u[k])}</a>' for h, t, k in (('all', '', 'all'), ('marketing', 'm', 't1'), ('systems', 's', 't2'))) + '</div>'
+        f'<a href="#{h}" data-track="{t}">{e(u[k])}</a>' for h, t, k in (('all', '', 'all'), ('content', 'c', 't1'), ('marketing', 'm', 't2'))) + '</div>'
 
 
 def home(l):
+    # His decision, 28 December 2026: this landing page is always the front page of the site.
     c, u, n = C[l], UI[l], UI[l]['n']
     stats = ''.join(f'<li>{more(l, n[k] + (' ' + u['cur'] if k == 'sales' else ''), u[t])}</li>' for k, t in (('total', 'imp_unit'), ('reach', 'fb_unit'), ('sales', 'sales_unit'), ('own', 'views')))
-    two = ''.join(f'<article class="way"><h3>{e(u[t])}</h3><p>{e(d)}</p><p class="go"><a href="{url(l, "cv/")}#{h}">{e(u["cv"])}</a><a href="{url(l, "portfolio/")}#{h}">{e(u["pf"])}</a></p></article>'
-                  for t, h, d in (('t1', 'marketing', ' · '.join(c['disc'][:3])), ('t2', 'systems', c['what'][3][0] + ' · ' + c['what'][5][0])))
-    body = f'''<section class="hero"><div class="w"><div class="txt"><h1>{e(u['h1'])}</h1><p>{e(u['intro'])}</p>
+    body = f'''<section class="hero"><div class="w"><div class="txt"><h1>{words(u['h1'])}</h1><p>{e(u['intro'])}</p>
 <div class="act">{wa(l, text=u['cta'])}<a class="lnk" href="#campaigns">{e(u['campaigns'])}</a></div></div>
-<div class="me"><img src="/assets/img/portrait-1100.webp" srcset="/assets/img/portrait-560.webp 560w, /assets/img/portrait-1100.webp 1100w" sizes="(min-width:860px) 560px, 96vw" width="1100" height="1100" alt="{e(c['photo_alt'])}" fetchpriority="high"></div></div></section>
+{stage(f'<img src="/assets/img/portrait-1100.webp" srcset="/assets/img/portrait-560.webp 560w, /assets/img/portrait-1100.webp 1100w" sizes="(min-width:860px) 560px, 96vw" width="1100" height="1100" alt="{e(c["photo_alt"])}" fetchpriority="high">')}</div></section>
 <section class="stats"><ul class="w">{stats}</ul></section>
-<section id="campaigns"><div class="w"><h2>{e(u['campaigns'])}</h2>{campaigns(l)}<p class="after"><a class="lnk" href="{url(l, 'portfolio/')}">{e(u['pf'])}</a></p></div></section>
-<section><div class="w"><h2>{e(u['videos'])}</h2>{videos(l)}</div></section>
-<section><div class="w"><h2>{e(u['two'])}</h2><div class="ways">{two}</div></div></section>
+<section id="campaigns"><div class="w"><h2>{e(u['campaigns'])}</h2>{campaigns(l)}</div></section>
+<section id="content"><div class="w"><h2>{e(u['videos'])}</h2>{videos(l)}<p class="after"><a class="lnk" href="{url(l, 'portfolio/')}">{e(u['pf'])}</a><a class="lnk" href="{url(l, 'cv/')}">{e(u['cv'])}</a></p></div></section>
 <section><div class="w"><h2>{e(u['brands'])}</h2>{brands(l)}</div></section>'''
     shell(l, '', f'{c["name"]} | {u["h1"]}', u['intro'], body, True)
 
 
 def cv(l):
     c, u = C[l], UI[l]
-    facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in c['facts'])
-    what = ''.join(f'<article data-t="{t}"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for t, (a, b) in zip(WHAT, c['what']))
-    jobs = ''.join(f'<details class="job" data-t="{t}"{" open" if i == 0 else ""}><summary><span class="role">{e(j["role"])}</span><span class="org">{e(j["org"])}</span><span class="when">{e(j["when"])}</span></summary><ul>'
-                   + ''.join(f'<li>{e(x)}</li>' for x in j['items']) + '</ul></details>' for i, (t, j) in enumerate(zip(JOBS, c['jobs'])))
-    skills = ''.join(f'<article data-t="{t}"><h3>{e(a)}</h3><ul>' + ''.join(f'<li>{e(x)}</li>' for x in b.split(' · ')) + '</ul></article>' for t, (a, b) in zip(SKILLS, c['skills']))
-    certs = ''.join(f'<li data-t="{t}"><b>{e(a)}</b><span>{e(b)}</span></li>' for t, (a, b) in zip(CERTS, c['certs']))
-    soc = ''.join(f'<a href="{h}" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg><span>{e(s[0])}</span>'
-                  + (f'<small>{e(s[1])}</small>' if len(s) > 2 else '') + '</a>' for h, _, d, s in c['soc'])
+    facts = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in c['facts'][:3])
+    what = ''.join(f'<div class="col" data-t="{t}"><h3>{e(u[k])}</h3>' + ''.join(f'<article><h4>{e(c["what"][i][0])}</h4><p>{e(c["what"][i][1])}</p></article>' for i in ids) + '</div>' for t, k, ids in WHAT)
+    jobs = ''
+    for i, t, a, b, order in JOBS:
+        j = c['jobs'][i]
+        li = [f'<li>{e(j["items"][k])}</li>' for k in (order or range(len(j['items'])))]
+        n = 0 if t == 'x' else 2
+        rest = f'<details class="rest"><summary>{e(c["more"])}</summary><ul>{"".join(li[n:])}</ul></details>' if len(li) > n else ''
+        first = f'<ul>{"".join(li[:n])}</ul>' if n else ''
+        jobs += (f'<article class="job" data-t="{t}"><div class="span"><i style="inset-inline-start:{(a - 2017) * 10:.4g}%;width:{(b - a) * 10:.4g}%"></i></div>'
+                 f'<div class="who"><p class="when">{e(j["when"])}</p><h3>{e(j["role"])}</h3><p class="org">{e(j["org"])}</p></div><div class="did">{first}{rest}</div></article>')
+    years = ''.join(f'<span style="inset-inline-start:{(y - 2017) * 10}%">{y}</span>' for y in (2017, 2020, 2023, 2026))
+    skills = ''.join(f'<details class="skill" data-t="{t}"{" open" if o else ""}><summary>{e(c["skills"][i][0])}</summary><p>{e(c["skills"][i][1])}</p></details>' for i, t, o in SKILLS)
+    certs = ''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a, b in c['certs'])
     d = c['degree']
-    body = f'''<section class="intro"><div class="w"><img class="face" src="/assets/img/portrait-560.webp" width="560" height="560" alt="{e(c['photo_alt'])}"><div><h1>{e(c['h1'])}</h1><p class="role">{e(c['role'])}</p><p class="tag">{e(c['tag'])}</p><p class="prop">{e(c['prop'])}</p>
-<div class="act">{wa(l, 'btn red')}<button class="lnk" type="button" data-print>{e(u['pdf'])}</button></div></div><dl class="facts">{facts}</dl></div></section>
+    body = f'''<section class="hero top"><div class="w"><div class="txt"><h1>{e(c['h1'])}</h1><p class="role">{e(u['h1'])}</p><dl class="facts">{facts}</dl>
+<div class="act">{wa(l)}<button class="lnk" type="button" data-print>{e(u['pdf'])}</button></div></div>
+{stage(f'<img src="/assets/img/portrait-560.webp" srcset="/assets/img/portrait-560.webp 560w, /assets/img/portrait-1100.webp 1100w" sizes="(min-width:860px) 460px, 70vw" width="1100" height="1100" alt="{e(c["photo_alt"])}">')}</div></section>
 <div class="track"><div class="w">{tabs(l)}</div></div>
-<section><div class="w"><h2>{e(c['heads'][0])}</h2><div class="what">{what}</div></div></section>
-<section><div class="w"><h2>{e(c['heads'][1])}</h2><div class="jobs">{jobs}</div></div></section>
-<section><div class="w"><h2>{e(c['heads'][2])}</h2><div class="skills">{skills}</div><ul class="tools" dir="ltr">{''.join(f'<li>{e(t)}</li>' for t in c['tools'])}</ul></div></section>
-<section><div class="w"><h2>{e(c['heads'][3])}</h2><div class="degree"><h3>{e(d[0])}</h3><p>{e(d[1])}</p><p>{e(d[2])} · {e(d[3])}</p></div><ul class="certs">{certs}</ul></div></section>
-<section class="noprint"><div class="w"><h2>{e(c['social'])}</h2><div class="soc">{soc}</div><p class="mail"><a href="mailto:{MAIL}">{MAIL}</a><button class="lnk" type="button" data-copy="{MAIL}" data-done="{e(c['copied'])}">{e(c['copy'])}</button></p>
-<details class="qr"><summary>{e(c['qr'])}</summary><img src="/assets/qr.svg" width="200" height="200" loading="lazy" alt="{e(c['qr_alt'])}"></details></div></section>'''
-    shell(l, 'cv/', c['title'], c['desc'], body)
+<section><div class="w"><h2>{e(c['heads'][1])}</h2><div class="jobs"><div class="years" aria-hidden="true">{years}</div>{jobs}</div></div></section>
+<section class="white"><div class="w"><h2>{e(c['heads'][0])}</h2><div class="cols">{what}</div></div></section>
+<section><div class="w"><h2>{e(c['heads'][2])}</h2><div class="skills">{skills}</div><ul class="tools" dir="ltr">{''.join(f'<li>{e(x)}</li>' for x in TOOLS)}</ul></div></section>
+<section class="white"><div class="w"><h2>{e(c['heads'][3])}</h2><div class="degree"><h3>{e(d[0])}</h3><p>{e(d[1])}</p><p>{e(d[2])} · {e(d[3])}</p></div><ul class="certs">{certs}</ul></div></section>'''
+    shell(l, 'cv/', f'{u["cv"]} | {c["name"]}', f'{c["name"]}: {u["h1"]}. {u["intro"]}', body, True)
 
 
 def portfolio(l):
     c, u = C[l], UI[l]
-    steps = ''.join(f'<li>{e(c["jobs"][0]["items"][i])}</li>' for i in (4, 1, 2, 3, 6))
-    sys_ = ''.join(f'<article><h3>{e(c["what"][i][0])}</h3><p>{e(c["what"][i][1])}</p></article>' for i in (3, 5))
-    body = f'''<section class="intro small"><div class="w"><div><h1>{e(u['pf'])}</h1></div></div></section>
+    body = f'''<section class="hero top plain"><div class="w"><div class="txt"><h1>{e(u['pf'])}</h1></div></div></section>
 <div class="track"><div class="w">{tabs(l)}</div></div>
-<div data-t="m"><section><div class="w"><p class="line">{e(u['t1'])}</p><h2>{e(u['campaigns'])}</h2>{campaigns(l)}</div></section>
-<section><div class="w"><h2>{e(u['videos'])}</h2>{videos(l, True)}</div></section>
-<section><div class="w"><h2>{e(u['brands'])}</h2>{brands(l)}</div></section></div>
-<div data-t="s"><section><div class="w"><p class="line">{e(u['t2'])}</p><h2>{e(c['what'][3][0])}</h2><ol class="steps">{steps}</ol><div class="what two">{sys_}</div></div></section></div>'''
-    shell(l, 'portfolio/', f'{u["pf"]} | {c["name"]}', u['intro'], body)
+<div data-t="c"><section><div class="w"><h2>{e(u['videos'])}</h2>{videos(l, True)}</div></section></div>
+<div data-t="m"><section class="white"><div class="w"><h2>{e(u['campaigns'])}</h2>{campaigns(l, True)}</div></section></div>
+<div data-t="cm"><section><div class="w"><h2>{e(u['brands'])}</h2>{brands(l)}</div></section></div>'''
+    shell(l, 'portfolio/', f'{u["pf"]} | {c["name"]}', u['intro'], body, True)
 
 
 def extras():
