@@ -47,27 +47,6 @@
    "效果 · 内容 · AI"
   ]
  ],
- "tools": [
-  "Meta Ads",
-  "Google Ads",
-  "GA4",
-  "GTM",
-  "Looker Studio",
-  "n8n",
-  "Make",
-  "Zapier",
-  "Premiere Pro",
-  "Illustrator",
-  "CapCut",
-  "YouTube Studio",
-  "Midjourney",
-  "Runway",
-  "ElevenLabs",
-  "WhatsApp Business API",
-  "GEO / AEO",
-  "SEO",
-  "CRO"
- ],
  "what": [
   [
    "效果营销",
@@ -167,27 +146,27 @@
  "skills": [
   [
    "增长与付费媒体",
-   "Meta Ads（Ads Manager）· Google Ads（搜索、Performance Max、购物）· TikTok、Snapchat、LinkedIn、YouTube、X、Pinterest 与 Amazon Ads · 程序化广告（The Trade Desk、Taboola、Teads）· 联网电视与原生广告 · 播客广告 · 受众定向与相似受众 · 再营销 · 创意测试 · 线索获取 · B2B 与基于账户的营销 · 达人营销 · SEO 与 SEM · 转化率优化"
+   "Meta Ads（Ads Manager）· Google Ads（搜索、Performance Max、购物）· TikTok、Snapchat、LinkedIn、YouTube、X、Pinterest 与 Amazon Ads · 程序化广告（The Trade Desk、Taboola、Teads）· 联网电视与原生广告 · 播客广告 · 受众定向与相似受众 · 再营销 · 创意测试 · 线索获取 · B2B 与基于账户的营销 · 达人营销 · SEO 与 SEM · 转化率优化 · 数字营销策略 · 社交媒体营销 · 广告活动管理 · 品牌定位 · 应用安装与订阅推广"
   ],
   [
    "衡量与分析",
-   "Google Analytics 4 · Google Tag Manager · 服务端追踪 · Meta Pixel 与 Conversions API · Search Console · Looker Studio · 转化追踪 · 客户获取成本（CAC）· ROAS 与 ROI 分析 · 营销组合建模 · A/B 测试 · KPI 报告 · 活动与漏斗分析"
+   "Google Analytics 4 · Google Tag Manager · 服务端追踪 · Meta Pixel 与 Conversions API · Search Console · Looker Studio · 转化追踪 · 客户获取成本（CAC）· ROAS 与 ROI 分析 · 营销组合建模 · A/B 测试 · KPI 报告 · 活动与漏斗分析 · 受众洞察 · 互动分析 · 预测性营销分析（基础） · 客户终身价值（LTV）与流失分析"
   ],
   [
    "内容与创意",
-   "内容策略 · 创意指导 · 脚本撰写 · 分镜与拍摄清单 · 视频制作与剪辑 · 无人机拍摄 · 品牌内容 · 产品摄影 · 短视频与长视频 · YouTube 优化 · 播客与视频二次利用 · 调色与声音处理 · 品牌语调"
+   "内容策略 · 创意指导 · 脚本撰写 · 分镜与拍摄清单 · 视频制作与剪辑 · 无人机拍摄 · 品牌内容 · 产品摄影 · 短视频与长视频 · YouTube 优化 · 播客与视频二次利用 · 调色与声音处理 · 品牌语调 · 视觉叙事 · 宣传视频"
   ],
   [
    "AI 与自动化",
-   "提示工程 · AI 调研与构思 · AI 文案与脚本撰写 · AI 图像与视频生成（Midjourney、Higgsfield、Runway、Veo、Kling）· AI 配音与本地化配音（ElevenLabs）· AI 本地化 · 生成式引擎优化（GEO）· 答案引擎优化（AEO）· 智能体营销与 AI 智能体 · n8n · Make · Zapier · API 与 webhook 集成 · 人工复核"
+   "提示工程 · AI 调研与构思 · AI 文案与脚本撰写 · AI 图像与视频生成（Midjourney、Higgsfield、Runway、Veo、Kling）· AI 配音与本地化配音（ElevenLabs）· AI 本地化 · 生成式引擎优化（GEO）· 答案引擎优化（AEO）· 智能体营销与 AI 智能体 · n8n · Make · Zapier · API 与 webhook 集成 · 人工复核 · AI 创意制作 · AI 辅助视频剪辑 · AI 内容再利用 · 对话式 AI 与聊天机器人 · AI 个性化 · LLM 集成 · RAG · AI 智能体评估 · 业务流程自动化 · 工作流测试 · 错误处理与监控 · 成本与 token 优化"
   ],
   [
    "网站、电商与 CRM",
-   "技术 SEO · 电商店铺用户体验 · 落地页与漏斗 · 转化优化 · CRM 与客户流程 · WhatsApp Business API · 营销自动化 · 邮件营销 · 数据看板与报告工具"
+   "技术 SEO · 电商店铺用户体验 · 落地页与漏斗 · 转化优化 · CRM 与客户流程 · WhatsApp Business API · 营销自动化 · 邮件营销 · 数据看板与报告工具 · API 认证（OAuth 2.0） · 数据映射与转换（JSON） · 访问控制与数据安全"
   ],
   [
    "交付与运营",
-   "项目与风险管理 · 招投标与供应商评估 · 资源规划 · 数据分析与报告 · 流程梳理与文档 · 工作坊与培训"
+   "项目与风险管理 · 招投标与供应商评估 · 资源规划 · 数据分析与报告 · 流程梳理与文档 · 工作坊与培训 · BPMN 2.0 · 需求分析 · 流程优化 · 团队领导 · 问题分析与解决 · 计划与组织 · 时间管理 · 高效演示 · 沟通 · 快速学习"
   ],
   [
    "语言",

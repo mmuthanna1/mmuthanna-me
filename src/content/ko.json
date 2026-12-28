@@ -47,27 +47,6 @@
    "퍼포먼스 · 콘텐츠 · AI"
   ]
  ],
- "tools": [
-  "Meta Ads",
-  "Google Ads",
-  "GA4",
-  "GTM",
-  "Looker Studio",
-  "n8n",
-  "Make",
-  "Zapier",
-  "Premiere Pro",
-  "Illustrator",
-  "CapCut",
-  "YouTube Studio",
-  "Midjourney",
-  "Runway",
-  "ElevenLabs",
-  "WhatsApp Business API",
-  "GEO / AEO",
-  "SEO",
-  "CRO"
- ],
  "what": [
   [
    "퍼포먼스 마케팅",
@@ -167,27 +146,27 @@
  "skills": [
   [
    "그로스와 유료 미디어",
-   "Meta Ads(Ads Manager) · Google Ads(검색, Performance Max, 쇼핑) · TikTok, Snapchat, LinkedIn, YouTube, X, Pinterest, Amazon Ads · 프로그래매틱(The Trade Desk, Taboola, Teads) · 커넥티드 TV와 네이티브 · 팟캐스트 광고 · 오디언스와 유사 타깃 · 리타기팅 · 크리에이티브 테스트 · 리드 확보 · B2B와 계정 기반 마케팅 · 인플루언서 광고 · SEO와 SEM · 전환율 최적화"
+   "Meta Ads(Ads Manager) · Google Ads(검색, Performance Max, 쇼핑) · TikTok, Snapchat, LinkedIn, YouTube, X, Pinterest, Amazon Ads · 프로그래매틱(The Trade Desk, Taboola, Teads) · 커넥티드 TV와 네이티브 · 팟캐스트 광고 · 오디언스와 유사 타깃 · 리타기팅 · 크리에이티브 테스트 · 리드 확보 · B2B와 계정 기반 마케팅 · 인플루언서 광고 · SEO와 SEM · 전환율 최적화 · 디지털 마케팅 전략 · 소셜 미디어 마케팅 · 캠페인 관리 · 브랜드 포지셔닝 · 앱 설치 및 구독 캠페인"
   ],
   [
    "측정과 분석",
-   "Google Analytics 4 · Google Tag Manager · 서버 사이드 트래킹 · Meta Pixel과 Conversions API · Search Console · Looker Studio · 전환 추적 · 고객 획득 비용(CAC) · ROAS와 ROI 분석 · 마케팅 믹스 모델링 · A/B 테스트 · KPI 리포트 · 캠페인과 퍼널 분석"
+   "Google Analytics 4 · Google Tag Manager · 서버 사이드 트래킹 · Meta Pixel과 Conversions API · Search Console · Looker Studio · 전환 추적 · 고객 획득 비용(CAC) · ROAS와 ROI 분석 · 마케팅 믹스 모델링 · A/B 테스트 · KPI 리포트 · 캠페인과 퍼널 분석 · 잠재고객 인사이트 · 참여도 분석 · 예측 마케팅 분석(기초) · 고객 생애 가치(LTV) 및 이탈 분석"
   ],
   [
    "콘텐츠와 크리에이티브",
-   "콘텐츠 전략 · 크리에이티브 디렉션 · 대본 작성 · 스토리보드와 촬영 리스트 · 영상 제작과 편집 · 드론 촬영 · 브랜디드 콘텐츠 · 제품 사진 · 숏폼과 롱폼 영상 · YouTube 최적화 · 팟캐스트와 영상 재활용 · 색보정과 사운드 · 브랜드 보이스"
+   "콘텐츠 전략 · 크리에이티브 디렉션 · 대본 작성 · 스토리보드와 촬영 리스트 · 영상 제작과 편집 · 드론 촬영 · 브랜디드 콘텐츠 · 제품 사진 · 숏폼과 롱폼 영상 · YouTube 최적화 · 팟캐스트와 영상 재활용 · 색보정과 사운드 · 브랜드 보이스 · 비주얼 스토리텔링 · 홍보 영상"
   ],
   [
    "AI와 자동화",
-   "프롬프트 엔지니어링 · AI 리서치와 아이디어 발굴 · AI 카피와 대본 · AI 이미지·영상 생성(Midjourney, Higgsfield, Runway, Veo, Kling) · AI 보이스와 더빙(ElevenLabs) · AI 현지화 · 생성 엔진 최적화(GEO) · 답변 엔진 최적화(AEO) · 에이전틱 마케팅과 AI 에이전트 · n8n · Make · Zapier · API와 웹훅 연동 · 사람 검토"
+   "프롬프트 엔지니어링 · AI 리서치와 아이디어 발굴 · AI 카피와 대본 · AI 이미지·영상 생성(Midjourney, Higgsfield, Runway, Veo, Kling) · AI 보이스와 더빙(ElevenLabs) · AI 현지화 · 생성 엔진 최적화(GEO) · 답변 엔진 최적화(AEO) · 에이전틱 마케팅과 AI 에이전트 · n8n · Make · Zapier · API와 웹훅 연동 · 사람 검토 · AI 크리에이티브 제작 · AI 활용 영상 편집 · AI 콘텐츠 재활용 · 대화형 AI와 챗봇 · AI 기반 개인화 · LLM 연동 · RAG · AI 에이전트 평가 · 업무 프로세스 자동화 · 워크플로 테스트 · 오류 처리 및 모니터링 · 비용 및 토큰 최적화"
   ],
   [
    "웹, 커머스, CRM",
-   "기술 SEO · 이커머스 스토어 UX · 랜딩 페이지와 퍼널 · 전환 최적화 · CRM과 고객 경로 · WhatsApp Business API · 마케팅 자동화 · 이메일 마케팅 · 대시보드와 리포팅 도구"
+   "기술 SEO · 이커머스 스토어 UX · 랜딩 페이지와 퍼널 · 전환 최적화 · CRM과 고객 경로 · WhatsApp Business API · 마케팅 자동화 · 이메일 마케팅 · 대시보드와 리포팅 도구 · API 인증(OAuth 2.0) · 데이터 매핑 및 변환(JSON) · 접근 제어 및 데이터 보안"
   ],
   [
    "실행과 운영",
-   "프로젝트와 리스크 관리 · 입찰과 공급사 평가 · 자원 계획 · 데이터 분석과 리포팅 · 프로세스 정리와 문서화 · 워크숍과 교육"
+   "프로젝트와 리스크 관리 · 입찰과 공급사 평가 · 자원 계획 · 데이터 분석과 리포팅 · 프로세스 정리와 문서화 · 워크숍과 교육 · BPMN 2.0 · 요구사항 분석 · 프로세스 최적화 · 팀 리더십 · 문제 분석 및 해결 · 계획 및 조직 · 시간 관리 · 효과적인 프레젠테이션 · 커뮤니케이션 · 빠른 학습"
   ],
   [
    "언어",
